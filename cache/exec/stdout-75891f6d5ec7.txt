@@ -1,0 +1,1050 @@
+======================================================================
+1. KRAMERS-KRONIG RELATIONS - FULL EQUATIONS
+======================================================================
+
+Section starting around line 2889:
+                         χ (ω) =
+                           (1)
+                                                              .              (1.7.5)
+                                     π −∞ ω − ω
+By separating χ (1) (ω) into its real and imaginary parts as χ (1) (ω) =
+Re χ (1) (ω) + i Im χ (1) (ω), we obtain one form of the Kramers–Kronig re-
+lations:
+60                   1 ♦ The Nonlinear Optical Susceptibility
+
+
+
+
+F IGURE 1.7.1 Diagrams used in the contour integration of Eq. (1.7.3). (a) shows
+the complex ω plane, (b) shows the desired path of integration, and (c), (d), and (e)
+show path
+
+Section starting around line 2902:
+the complex ω plane, (b) shows the desired path of integration, and (c), (d), and (e)
+show paths over which the integral can be evaluated using the techniques of contour
+integration. In performing the integration the limits r1 → ∞ and r2 → 0 are taken.
+
+                                          ∞
+                                     Im χ (1) (ω ) dω
+                                     1
+                    Re χ (1) (ω) =                      ,                    (1.7.6a)
+                                  −∞ π   ω − ω
+                                  
+                                 1 
+
+Section starting around line 2904:
+integration. In performing the integration the limits r1 → ∞ and r2 → 0 are taken.
+
+                                          ∞
+                                     Im χ (1) (ω ) dω
+                                     1
+                    Re χ (1) (ω) =                      ,                    (1.7.6a)
+                                  −∞ π   ω − ω
+                                  
+                                 1 ∞ Re χ (1) (ω ) dω
+                    Im χ (ω) = −
+                        (1)
+                                                          .                  (1.7.6b)
+   
+
+Section starting around line 2907:
+                                     Im χ (1) (ω ) dω
+                                     1
+                    Re χ (1) (ω) =                      ,                    (1.7.6a)
+                                  −∞ π   ω − ω
+                                  
+                                 1 ∞ Re χ (1) (ω ) dω
+                    Im χ (ω) = −
+                        (1)
+                                                          .                  (1.7.6b)
+                                 π −∞       ω − ω
+These integrals show how the real part of χ (1) can be deduced from a knowl-
+edge
+
+Section starting around line 2908:
+                                     1
+                    Re χ (1) (ω) =                      ,                    (1.7.6a)
+                                  −∞ π   ω − ω
+                                  
+                                 1 ∞ Re χ (1) (ω ) dω
+                    Im χ (ω) = −
+                        (1)
+                                                          .                  (1.7.6b)
+                                 π −∞       ω − ω
+These integrals show how the real part of χ (1) can be deduced from a knowl-
+edge of the frequency dependence of the imaginary part of χ 
+
+Section starting around line 2923:
+of Eq. (1.7.6a) as a means of predicting the frequency dependence of the real
+part of χ (1) .
+  The Kramers–Kronig relations can be rewritten to involve integration over
+only (physically meaningful) positive frequencies. From Eq. (1.7.2), we see
+that
+    Re χ (1) (−ω) = Re χ (1) (ω),          Im χ (1) (−ω) = − Im χ (1) (ω).    (1.7.7)
+We can thus rewrite Eq. (1.7.6b) as follows:
+                                                
+                     1 0 Re χ (1) (ω ) dω    1 ∞ Re χ (1) (ω ) dω
+    Im χ (1) (ω) = −                         −
+                     π −∞         ω − ω       π 0
+
+Section starting around line 2926:
+only (physically meaningful) positive frequencies. From Eq. (1.7.2), we see
+that
+    Re χ (1) (−ω) = Re χ (1) (ω),          Im χ (1) (−ω) = − Im χ (1) (ω).    (1.7.7)
+We can thus rewrite Eq. (1.7.6b) as follows:
+                                                
+                     1 0 Re χ (1) (ω ) dω    1 ∞ Re χ (1) (ω ) dω
+    Im χ (1) (ω) = −                         −
+                     π −∞         ω − ω       π 0      ω − ω
+                                              
+                   1 ∞ Re χ (1) (ω ) dω    1 ∞ Re χ (1) (ω ) dω
+                 =                      
+
+Section starting around line 2927:
+that
+    Re χ (1) (−ω) = Re χ (1) (ω),          Im χ (1) (−ω) = − Im χ (1) (ω).    (1.7.7)
+We can thus rewrite Eq. (1.7.6b) as follows:
+                                                
+                     1 0 Re χ (1) (ω ) dω    1 ∞ Re χ (1) (ω ) dω
+    Im χ (1) (ω) = −                         −
+                     π −∞         ω − ω       π 0      ω − ω
+                                              
+                   1 ∞ Re χ (1) (ω ) dω    1 ∞ Re χ (1) (ω ) dω
+                 =                         −
+                   π 0         ω + ω        π 0     ω − ω
+           
+
+Section starting around line 2930:
+                                                
+                     1 0 Re χ (1) (ω ) dω    1 ∞ Re χ (1) (ω ) dω
+    Im χ (1) (ω) = −                         −
+                     π −∞         ω − ω       π 0      ω − ω
+                                              
+                   1 ∞ Re χ (1) (ω ) dω    1 ∞ Re χ (1) (ω ) dω
+                 =                         −
+                   π 0         ω + ω        π 0     ω − ω
+                                                                              (1.7.8)
+and hence
+                                               ∞
+ 
+
+Section starting around line 2936:
+                 =                         −
+                   π 0         ω + ω        π 0     ω − ω
+                                                                              (1.7.8)
+and hence
+                                               ∞
+                                     −2ω            Re χ (1) (ω )
+                   Im χ (1) (ω) =                                  dω .     (1.7.9a)
+                                      π       0      ω2 − ω2
+We similarly find that
+                                           ∞
+                                      2         ω Im χ (1) (ω )
+
+Section starting around line 2937:
+                   π 0         ω + ω        π 0     ω − ω
+                                                                              (1.7.8)
+and hence
+                                               ∞
+                                     −2ω            Re χ (1) (ω )
+                   Im χ (1) (ω) =                                  dω .     (1.7.9a)
+                                      π       0      ω2 − ω2
+We similarly find that
+                                           ∞
+                                      2         ω Im χ (1) (ω )
+                   Re χ   (1)
+              
+
+Section starting around line 2941:
+                                     −2ω            Re χ (1) (ω )
+                   Im χ (1) (ω) =                                  dω .     (1.7.9a)
+                                      π       0      ω2 − ω2
+We similarly find that
+                                           ∞
+                                      2         ω Im χ (1) (ω )
+                   Re χ   (1)
+                                (ω) =                             dω .      (1.7.9b)
+                                      π   0        ω2 − ω2
+
+1.7.2. Kramers–Kronig Relations in Nonlinear Optics
+Relations analogous t
+
+Section starting around line 2942:
+                   Im χ (1) (ω) =                                  dω .     (1.7.9a)
+                                      π       0      ω2 − ω2
+We similarly find that
+                                           ∞
+                                      2         ω Im χ (1) (ω )
+                   Re χ   (1)
+                                (ω) =                             dω .      (1.7.9b)
+                                      π   0        ω2 − ω2
+
+1.7.2. Kramers–Kronig Relations in Nonlinear Optics
+Relations analogous to the usual Kramers–Kronig relations for the linear re-
+sponse can 
+
+Section starting around line 12377:
+                      α=    Im n =      Im (1 + χ )1/2 ,            (6.3.21a)
+                          c          c
+and, whenever the condition |χ |  1 is valid, the absorption coefficient can
+be expressed by
+                                    ω
+                               α = Im χ .                           (6.3.21b)
+                                    c
+  If we let α0 () denote the absorption coefficient experienced by a weak
+optical wave detuned from the atomic resonance by an amount , we find
+by ignoring the contribution 2 T1 T2 to the denominator of Eq. (6.3.20) that
+α0 () can b
+
+Section starting around line 12447:
+                     χ=                                     .                               (6.3.28)
+                          ωba /c 1 + 2 T22 + |E|2 /|Es0 |2
+
+  We see from this expression that the significance of Es0 is that the absorption
+experienced by an optical wave tuned to line center (which is proportional to
+Im χ evaluated at  = 0) drops to one-half its weak-field value when the
+290           6 ♦ Nonlinear Optics in the Two-Level Approximation
+
+
+
+
+F IGURE 6.3.2 Real and imaginary parts of the susceptibility χ (in units of α0 c/ωba )
+plotted as functions of the optical frequency ω
+
+Section starting around line 12465:
+the relation
+                             2  0 2             
+                           E  = E  1 + 2 T 2 .                      (6.3.29)
+                              s         s           2
+
+We then see from Eq. (6.3.28) that Im χ drops to one-half its weak-field value
+when a field of detuning  has a field strength of Es .
+  It is also useful to define the saturation intensity for a wave at line center
+(assuming that |n − 1|  1) as
+                                            2
+                                Is0 = 20 cEs0  ,                     (6.3.30)
+and the saturatio
+
+Section starting around line 13873:
+
+Here n±1 is the real part of the refraction index experienced by each of the
+sideband frequencies and is given by
+
+                                          (1)
+                         n2±1 = 1 + Re χeff (ω ± δ).               (6.6.37c)
+
+   We now introduce the nonlinear polarization of Eqs. (6.6.36) and the
+field decomposition of Eq. (6.6.37a) into the wave equation in the form of
+Eq. (2.1.22), and assume the validity of the slowly varying amplitude ap-
+proximation. We find that the slowly varying amplitudes must obey the set
+of coupled equations
+
+                      dA1
+                 
+
+Section starting around line 13891:
+                      dz
+
+where we have introduced the nonlinear absorption coefficients
+
+                              1 ω±δ       (1)
+                    α±1 = −           Im χeff (ω ± δ),             (6.6.39a)
+                              2 n±1 c
+
+the nonlinear coupling coefficients
+
+                3 ω±δ    (3)                       
+     κ±1 = −i           χeff ω ± δ = ω + ω − (ω ∓ δ) A20 ,        (6.6.39b)
+                2 n±1 c
+
+and the wavevector mismatch
+
+                           k = 2k0 − k1 − k−1 ,                   (6.6.39c)
+324              6 ♦ Nonlinear Optics in the Two-
+
+Section starting around line 22964:
+4. Multiphoton absorption constitutes a nonlinear loss mechanism that can
+   limit the efficiency of nonlinear optical devices such as optical switches
+   (see also the discussion in Section 7.3).
+   In principle, we already know how to calculate multiphoton absorption rates
+by means of the formulas presented earlier in Chapter 3. For instance, the lin-
+ear absorption rate is proportional to Im χ (1) (ω). Similarly, the two-photon
+absorption rate is proportional to Im χ (3) (ω = ω + ω − ω). We have already
+seen how to calculate these quantities. However, the method we used to cal-
+culate χ (3)
+
+Section starting around line 22965:
+   limit the efficiency of nonlinear optical devices such as optical switches
+   (see also the discussion in Section 7.3).
+   In principle, we already know how to calculate multiphoton absorption rates
+by means of the formulas presented earlier in Chapter 3. For instance, the lin-
+ear absorption rate is proportional to Im χ (1) (ω). Similarly, the two-photon
+absorption rate is proportional to Im χ (3) (ω = ω + ω − ω). We have already
+seen how to calculate these quantities. However, the method we used to cal-
+culate χ (3) becomes tedious to apply to higher-order processes (e.g., χ (5) for
+three
+
+Integral form context (line 2858):
+argument based on the fact the R (1) (τ ) must be square integrable or from the
+physical statement that χ (ω) for ω real is a physically measurable quantity
+and hence must be finite.
+  To establish the Kramers–Kronig relations, we next consider the integral
+                                    ∞ (1) 
+                                        χ (ω ) dω
+                            Int =                    .                     (1.7.3)
+                                    −∞    ω − ω
+We adopt the convention that in expressions such as (1.7.3) we are to take the
+Cauchy principal value of the integ
+
+======================================================================
+2. TIME-DOMAIN REFLECTOMETRY FORMALISM / TRANSFER FUNCTIONS
+======================================================================
+
+Material parameter extraction formalism (from page ~Functions):
+Functions
+
+Vasilis Apostolopoulos, Geoff Daniell and Aaron Chung
+
+
+
+
+Abstract Terahertz time domain spectroscopy can help us to determine the complex
+refractive index of materials. To achieve this a theoretical model of the spectrometer
+has to be implemented; a usual method for refractive index determination is to fit a
+theoretically calculated transfer function to the experimental data. Material parameter
+extraction models based on transfer functions can be of varying complexity based
+on the requirements for accuracy and also the difficulty of factoring all experimental
+parameters. Here, we are going to show how algorithms based on transfer functions
+with different complexity can be setup. It will be described how a transfer function can
+be used to extract the refractive index of material
+
+Deconvolution equations (line 537):
+            16.4.2 Reflection Geometry . . . . . . . . . . . . . . . . . . . . . . .                 424
+      16.5 Interpreting Data in the Time Domain . . . . . . . . . . . . . . . . .                    425
+            16.5.1 Deconvolution . . . . . . . . . . . . . . . . . . . . . . . . . . .               425
+            16.5.2 Worked Example . . . . . . . . . . . . . . . . . . . . . . . . .  
+
+Deconvolution equations (line 5411):
+tional reference measurement without the sample material in place. Thus, normaliz-
+ing the sample measurement by the reference measurement removes the unknowns
+and isolates the material parameters in a process called deconvolution [14]. Thus, for
+a given geometry with fixed incident and transmitted or reflected angles, the electric
+field of the sample and reference THz pulses are measured as time-
+
+Deconvolution equations (line 5426):
+Although it is more practical, the reflection configuration presents a number of chal-
+lenges. First, it is difficult to align the emitter, sample, and detector precisely at the
+specular angle to capture the reflected signal. Similarly, the deconvolution operation
+requires the mirror to be placed at exactly the same location as the sample. For exam-
+ple, if the mirror is misplaced by only a few hu
+
+Deconvolution equations (line 5594):
+
+with units of area. In (5.14), d s = sin θs dθs dφs is the differential solid angle in the
+scattered direction, k̂s . Note, this is similar to THz TDS deconvolution as defined in
+(5.6), where the normalized intensity is
+
+                                                                  |E s ( f, k i , k s )|2
+                          Ideconv ( f, k i , k s ) =                                    
+
+Deconvolution equations (line 5683):
+incident (collimated) beam was centered half-way between the center and the edge
+of the 2 in lactose pellet, which was rotated (in 12 degree increments) about its center
+to create 30 surface realizations. Reflection spectra were obtained by deconvolution
+using a gold mirror as the reference. Figure 5.4b shows the negative derivatives of
+the reflected power with respect to frequency for each surfac
+
+Deconvolution equations (line 7353):
+Noise removal and automatic counting of interference fringes in this system can also
+be performed with the help of wavelets.
+    A hybrid frequency-wavelet domain deconvolution can be used to process signals
+resulting from THz spectroscopy and THz reflection imaging with low signal-to-
+noise ratio [72]. The hybrid process refers to a combination of wavelet denoising
+and inverse filtering in the fr
+
+Deconvolution equations (line 7357):
+noise ratio [72]. The hybrid process refers to a combination of wavelet denoising
+and inverse filtering in the frequency domain. The hybrid frequency-domain wavelet
+deconvolution increases the bandwidth of the signal besides removing unwanted
+noise.
+    Other versions of the wavelet transform are encountered in specific applications.
+In image applications, at least, the over-complete wavelet trans
+
+Deconvolution equations (line 20656):
+16.5 Interpreting Data in the Time Domain
+
+16.5.1 Deconvolution
+
+The incident THz signal is dependent on the various components of the THz system
+and particularly the photoconductive devices. Therefore, it is useful to remove the
+response of the incident THz signal and to determine the sample response function.
+This can be done by a simple deconvolution. Equation 16.7 below summarizes this
+process
+
+Deconvolution equations (line 20661):
+and particularly the photoconductive devices. Therefore, it is useful to remove the
+response of the incident THz signal and to determine the sample response function.
+This can be done by a simple deconvolution. Equation 16.7 below summarizes this
+process.
+                                                                          
+                                      −1        FFT(Sample)
+  Sampl
+
+Deconvolution equations (line 21304):
+becomes difficult, and ghost interfaces can appear in the tomographic image. These
+ghost images can be eliminated using signal processing, for example by employing
+deconvolution algorithms.
+442                                                                T. Shibuya and K. Kawase
+
+Fig. 17.10 Principle of
+TOF-THz tomography
+
+
+
+
+    Wiener deconvolution is typically used in tomographic sensing. Th
+
+Deconvolution equations (line 21313):
+
+
+    Wiener deconvolution is typically used in tomographic sensing. The time vari-
+ation of the reference, x(t), and sample, y(t), are assumed to be known. Here, x(t)
+is the waveform of the THz pulse in the THz-TDS system, and y(t) can be found
+by convolving this with the transfer function h(t), where h(t) is determined by the
+multilayer film structure of the sample, i.e.,
+
+                      
+
+Deconvolution equations (line 21398):
+
+of the form of the THz pulse. Figure 17.12c shows the reflected pulse train after
+deconvolution and filtering. The location of the interfaces is much easier to detect in
+the processed signal. The positive features in the processed waveform correspond to
+interfaces where the THz beam transitioned from a high-refractive-index medium to
+a lower refractive index medium, and vice versa for the negativ
+
+Deconvolution equations (line 21409):
+WE, and polyethylene are 1.81, 2.61, and 1.80 respectively. Figure 17.15 shows the
+impulse response signal of the reflected THz pulse train at a single point in the two-
+layer paint film, where numerical Fourier deconvolution was used to improve the
+detection of the interfaces. The first two (positive) pulses correspond to the air–BA
+17 THz Tomography                                              
+
+Deconvolution equations (line 22204):
+   The objective of signal processing is to obtain h̄(n) (the estimate of h(n)), given
+the baseline ζ (n), reference r (n) and sample signals s(n). This operation is generally
+known as deconvolution, as it is an attempt to extract h(n) from the convolution ⊗.
+Figure 18.9 shows the baseline, reference and sample signals acquired from a phar-
+maceutical tablet.
+   Since ζ (n) is AWGN and not convolu
+
+Deconvolution equations (line 22231):
+   Equation 18.6 written in the frequency domain becomes
+
+                              S(ω) ≈ R(ω)H (ω) + (ω)                                  (18.8)
+
+   The division between S(ω) and R(ω) is then
+
+                                      S(ω)           (ω)
+                           H̄ (ω) ≈        = H (ω) +                                   (18.9)
+                                      R(ω)      
+
+Deconvolution equations (line 22233):
+                              S(ω) ≈ R(ω)H (ω) + (ω)                                  (18.8)
+
+   The division between S(ω) and R(ω) is then
+
+                                      S(ω)           (ω)
+                           H̄ (ω) ≈        = H (ω) +                                   (18.9)
+                                      R(ω)           R(ω)
+
+   Equation 18.9 shows that the division in the
+
+Deconvolution equations (line 22235):
+   The division between S(ω) and R(ω) is then
+
+                                      S(ω)           (ω)
+                           H̄ (ω) ≈        = H (ω) +                                   (18.9)
+                                      R(ω)           R(ω)
+
+   Equation 18.9 shows that the division in the frequency domain amplifies any
+high frequency noise in the signal particularly when |R(ω)| ≈ 0
+
+Deconvolution equations (line 22242):
+high frequency noise in the signal particularly when |R(ω)| ≈ 0 [85]. Coupling the
+frequency domain division with an appropriate band-pass filter, f (n), can suppress
+these anomalies. The deconvolution now becomes [87]:
+                                                                   
+                                           FFT[s(n)]
+                       h̄(n) = FFT−1                  FFT
+
+Deconvolution equations (line 22249):
+
+   This operation is generally known as inverse filtering. The band-pass filters that
+have been used in practice for terahertz signal deconvolution are the Double Gaussian
+(DG) and the Customised Skewed Gaussian (CSG) filters.
+
+
+Double Gaussian filter
+
+This is the most conventional filter used in TPI signal processing. Woodward et al.
+[88] and Pickwell et al. [89] used it to analyse TPI data for 
+
+Deconvolution equations (line 22284):
+tively.
+    At low LF, the shape of the deconvolved signals is distorted: it is difficult to
+differentiate between the interface peak and the deconvolution artefact, which
+emerges as two ‘shoulders’ at both ends of the surface peak (Fig. 18.11). Another type
+of artefact is the shifted signal ‘tail’ at high value of both HF and LF. At appropri-
+ate values of LF and HF, the deconvolution is satisfac
+
+Deconvolution equations (line 22287):
+emerges as two ‘shoulders’ at both ends of the surface peak (Fig. 18.11). Another type
+of artefact is the shifted signal ‘tail’ at high value of both HF and LF. At appropri-
+ate values of LF and HF, the deconvolution is satisfactory, resulting in deconvolved
+signals with distinguishable peaks and flat base.1 In this acceptable parameter range,
+a lower value of HF and a higher value of LF improve t
+
+Deconvolution equations (line 22290):
+signals with distinguishable peaks and flat base.1 In this acceptable parameter range,
+a lower value of HF and a higher value of LF improve the signal preservation due to an
+overall broader filter bandwidth, thus it is the best combination for the deconvolution.
+
+
+Customised Skewed Gaussian Filter
+
+In the context of TPI application in tablet coating analysis, the CSG is the most
+popular approach, 
+
+Deconvolution equations (line 22319):
+where the PW corresponds to the pulse width of the Gaussian filter (Fig. 18.12).
+    Another important parameter of this method is the cut-off frequency (CF), which
+does not appear in the filter function but is incorporated in the deconvolution algo-
+rithm. As shown in Fig. 18.12b, it sets the frequency above which the high frequency
+components are removed from the frequency domain division (to pr
+
+Deconvolution equations (line 22373):
+
+Fig. 18.13 CSG inverse filter deconvolved signals at different values of PW and CF. In this example
+the setting of PW = 15 and CF = 150 results in a good deconvolution
+
+
+
+variations deeper in the tablet matrix. Alternatively, all pixels can be mapped out in
+a conventional 2D map (Fig. 18.14c).
+   Note that TPI is a 3D imaging technique and each TPI measurement provides a
+true 3D data cube: the x-
+
+Deconvolution equations (line 24906):
+materials with a refractive index of 1.9, it was still possible to measure thicknesses
+of about 12 µm by means of the changes in the time separation of 0.15 ps. However,
+in order to reach these values, the deconvolution of the contributions of the closely
+spaced layers would require a more elaborate signal processing.
+530                                                            K. Fukunaga and 
+
+Deconvolution equations (line 29605):
+CaCo3, 339                            Data extraction software, 346
+Calculated intensity, 175             Decomposition into higher order modes, 41
+Cancer, 416                           Deconvolution algorithms, 441
+Carbon nanofibres, 222                Defocusing, 43
+Carbon nanotubes, 219                 Defocusing as well as tilt and offset mis-
+Carrier envelope phase, 621                  match
+
+Deconvolution equations (line 29918):
+Rayleigh scattering. See scattering Rayleigh   Signal processing, 464
+Reactive ion etching, 591                          customised skewed gaussian filter, 467
+Reactive plasma etching, 574                       deconvolution, 465
+Real time imaging, 459                             double Gaussian filter, 466
+Recapture time, 7                                  inverse filtering, 466
+Receiver THz, 3  
+
+Deconvolution equations (line 29987):
+White light continuum, 251          Y
+Wiener, 66                          Yule-walker, 76
+Wiener deconvolution, 442
+Wiggler, 20
+Wire-grid polarizer, 274            Z
+Wood plastic composite (WPC), 344   Zenneck wave, 541, 545, 548
+Wood water content, 533             Zero-bias diode, 505
+Woods anomalies, 542                ZnO, 266–268
+                                    Zinc telluride, 9
+          
+
+======================================================================
+3. SILICON IR DISPERSION PROPERTIES - OPTICAL CONSTANTS
+======================================================================
+
+Figure 5.3 context (silicon dispersion spectrum):
+            -1                                                      0.5
+                                   0.15
+
+                                                                    0.0
+                                                                          0     5          10        15         20
+                                                                                     Frequency (THz)
+                                   0.10
+
+
+
+
+                                   0.05
+
+
+
+
+                                   0.00
+                                          0.5                             1.0       1.5       2.0         2.5        3.0   3.5   4.0   4.5
+                                                                                                 Frequency (THz)
+
+Fig. 5.3. Dispersi
+
+Figure 5.3 context (silicon dispersion spectrum):
+
+
+
+                                   0.00
+                                          0.5                             1.0       1.5       2.0         2.5        3.0   3.5   4.0   4.5
+                                                                                                 Frequency (THz)
+
+Fig. 5.3. Dispersion and absorption spectra of float-zone, high-resistivity silicon.
+Calculated two-phonon absorption in the infrared region is shown in inset. (Data
+from Refs. [119, 120])
+                                                                     5.2 Materials for Terahertz Optics                                        165
+
+should be dominated by second-order (two-phonon) processes. Its two-phonon
+absorption coefficient is estimated to be less than 0.1 cm−1 below 3 THz [120].
+On the low 
+
+Figure 5.3 context (silicon dispersion spectrum):
+                                   0.00
+                                          0.5                             1.0       1.5       2.0         2.5        3.0   3.5   4.0   4.5
+                                                                                                 Frequency (THz)
+
+Fig. 5.3. Dispersion and absorption spectra of float-zone, high-resistivity silicon.
+Calculated two-phonon absorption in the infrared region is shown in inset. (Data
+from Refs. [119, 120])
+                                                                     5.2 Materials for Terahertz Optics                                        165
+
+should be dominated by second-order (two-phonon) processes. Its two-phonon
+absorption coefficient is estimated to be less than 0.1 cm−1 below 3 THz [120].
+On the low fre
+
+Figure 5.3 context (silicon dispersion spectrum):
+
+
+                    Fig. 5.29. Electromagnetic metamaterial
+
+
+   In order to understand the effects of negative refraction, it is necessary to
+review the basic concepts and theory of the interaction between electromag-
+netic waves and matter (see section 2.1). The refractive index of an isotropic
+medium is defined as
+                            n(ω)2 = ǫr (ω)µr (ω),                         (5.57)
+where ǫr (ω) = ǫ(ω)/ǫ0 and µr (ω) = µ(ω)/µ0 , and the refraction of an electro-
+magnetic wave at an interface between vacuum and the medium is governed
+by Snell’s law,
+                               sin θ = n sin θr ,                        (5.58)
+where θ is the angle of incidence and θr is the angle of refraction. All naturally
+occurring dielectric media have positive ǫr and µr , thus n2 > 0. A
+
+Figure 5.3 context (silicon dispersion spectrum):
+review the basic concepts and theory of the interaction between electromag-
+netic waves and matter (see section 2.1). The refractive index of an isotropic
+medium is defined as
+                            n(ω)2 = ǫr (ω)µr (ω),                         (5.57)
+where ǫr (ω) = ǫ(ω)/ǫ0 and µr (ω) = µ(ω)/µ0 , and the refraction of an electro-
+magnetic wave at an interface between vacuum and the medium is governed
+by Snell’s law,
+                               sin θ = n sin θr ,                        (5.58)
+where θ is the angle of incidence and θr is the angle of refraction. All naturally
+occurring dielectric media have positive ǫr and µr , thus n2 > 0. Although
+                            5.5 Artificial Materials at Terahertz Frequencies         191
+                                          √   
+
+Figure 5.3 context (silicon dispersion spectrum):
+                                                                              ŝŵĂŐĞ
+                          Z,D                   ƉŽŝŶƚ
+                                                                /ŶƚĞƌŶĂů
+                                                ƐŽƵƌĐĞ
+                                                                ĨŽĐƵƐ
+                          n<0
+
+                                                           ĞǀĂŶĞƐĐĞŶƚǁĂǀĞƐ
+
+                    θ       θ фϬ
+                             ƌ
+
+
+
+
+                          >,D
+
+
+
+
+Fig. 5.30. (a) Refraction by right-handed and left-handed materials (b) Perfect
+focusing by a slab of a negative refractive index material
+
+
+    Arguably, the most important application of negative refraction is high-
+resolution imaging by use of perfec
+
+Figure 5.3 context (silicon dispersion spectrum):
+                          n<0
+
+                                                           ĞǀĂŶĞƐĐĞŶƚǁĂǀĞƐ
+
+                    θ       θ фϬ
+                             ƌ
+
+
+
+
+                          >,D
+
+
+
+
+Fig. 5.30. (a) Refraction by right-handed and left-handed materials (b) Perfect
+focusing by a slab of a negative refractive index material
+
+
+    Arguably, the most important application of negative refraction is high-
+resolution imaging by use of perfect focusing, as shown in Fig. 5.30(b) [149].
+The slab of LHM functions as a perfect lens, focusing the near-field as well
+as the far-field components of the point source. Consequently, the image can
+have spatial resolution beyond the diffraction limit. Perfect focusing is attain-
+able because the near-field or evanescent components, wh
+
+Figure 5.3 context (silicon dispersion spectrum):
+have spatial resolution beyond the diffraction limit. Perfect focusing is attain-
+able because the near-field or evanescent components, which rapidly decay in
+RHMs, grow exponentially in LHMs.1 Other notable ramifications of negative
+refraction include the phase velocity being antiparallel to the Poynting vec-
+tor, the Doppler shift is reversed, and Cherenkov radiation is in the backward
+direction.
+    Split-ring resonators (SRRs) are the most commonly used magnetic ele-
+ments to form a metamaterial. Figure 5.31(a) shows the schematic of an SRR
+consisting of two concentric bands of nonmagnetic conductor. When an os-
+cillating magnetic field applied to the SRR has a nonvanishing component in
+1
+    The evanescent waves are characterized by large transverse wave vectors, and thus
+    carry in
+
+Figure 5.3 context (silicon dispersion spectrum):
+
+
+the direction normal to the surface, the changing magnetic field induces cur-¢
+rents around the rings and, simultaneously, displacement currents JD ∝ ∂E
+                                                                  ¡
+                                                                         ∂t
+produced by the accumulating charges flow through the gaps between the
+rings. Simply put, the SRR functions as an LC resonator of two capacitors
+and a double-ring inductor in series, driven by magnetic fields. Accordingly,
+the frequency-dependent effective permeability has the form
+                                                          F ω2
+               µeff (ω) = µ′eff (ω) + iµ′′eff (ω) = 1 − 2            ,             (5.59)
+                                                       ω − ω 2 + 
+
+Figure 5.3 context (silicon dispersion spectrum):
+                                                                         ∂t
+produced by the accumulating charges flow through the gaps between the
+rings. Simply put, the SRR functions as an LC resonator of two capacitors
+and a double-ring inductor in series, driven by magnetic fields. Accordingly,
+the frequency-dependent effective permeability has the form
+                                                          F ω2
+               µeff (ω) = µ′eff (ω) + iµ′′eff (ω) = 1 − 2            ,             (5.59)
+                                                       ω − ω 2 + iγω
+                                                                0
+
+where µ′ and µ′′ are the real and imaginary part of the permeability,
+                                                                 √      F is
+the o
+
+Figure 5.3 context (silicon dispersion spectrum):
+of negative refractive index metamaterial can be constructed by alternatingly
+stacking layers of SRR arrays and conducting wire arrays [150].
+    An interesting application of metamaterials is to control and manipulate
+THz waves by use of active metamaterial devices. Figure 5.32(a) depicts the
+electric resonator element and the equivalent circuit of an active THz de-
+vice. The parallel strips at the center function as capacitors, and the loops
+on the left- and right-hand sides as inductors. Because the loops are wound
+in opposite directions, there is no magnetic response from this element. The
+element is deposited on a n-GaAs layer on top of a SI-GaAs substrate. When
+no bias is applied between the element and the substrate, the split gap is
+shorted because of the relatively conductive subs
+
+Figure 5.3 context (silicon dispersion spectrum):
+stacking layers of SRR arrays and conducting wire arrays [150].
+    An interesting application of metamaterials is to control and manipulate
+THz waves by use of active metamaterial devices. Figure 5.32(a) depicts the
+electric resonator element and the equivalent circuit of an active THz de-
+vice. The parallel strips at the center function as capacitors, and the loops
+on the left- and right-hand sides as inductors. Because the loops are wound
+in opposite directions, there is no magnetic response from this element. The
+element is deposited on a n-GaAs layer on top of a SI-GaAs substrate. When
+no bias is applied between the element and the substrate, the split gap is
+shorted because of the relatively conductive substrate. Lacking capacitance,
+the element does not exhibit any resonant behavior
+
+Figure 5.3 context (silicon dispersion spectrum):
+electric resonator element and the equivalent circuit of an active THz de-
+vice. The parallel strips at the center function as capacitors, and the loops
+on the left- and right-hand sides as inductors. Because the loops are wound
+in opposite directions, there is no magnetic response from this element. The
+element is deposited on a n-GaAs layer on top of a SI-GaAs substrate. When
+no bias is applied between the element and the substrate, the split gap is
+shorted because of the relatively conductive substrate. Lacking capacitance,
+the element does not exhibit any resonant behavior. A reverse bias, how-
+ever, depletes electrons in the n-GaAs layer, and hence the resistivity Rd
+between the split gap shoots up sharply, which makes the element act like
+an electric resonator. Figure 5.32(b) sketche
+
+Figure 5.3 context (silicon dispersion spectrum):
+shorted because of the relatively conductive substrate. Lacking capacitance,
+the element does not exhibit any resonant behavior. A reverse bias, how-
+ever, depletes electrons in the n-GaAs layer, and hence the resistivity Rd
+between the split gap shoots up sharply, which makes the element act like
+an electric resonator. Figure 5.32(b) sketches the experimental arrangement
+for transmission measurements by THz-TDS. The active device consists of
+a planar array of metamaterial elements. All the elements are connected to
+a common electrode to serve as a Schottky gate. The active control of THz
+waves is shown in Figure 5.32(c). The polarization of the incident THz radi-
+ation is perpendicular to the connecting wires. In the transmission spectra of
+Fig. 5.32(c-1), the resonance dips at 0.72 and 1
+
+Figure 5.3 context (silicon dispersion spectrum):
+A crystal is formed as a periodic array of atoms. In a crystalline conductor,
+electrons move freely, experiencing no scattering with atoms. An insulator
+has an energy band gap in which no electronic state is allowed. These unique
+electrical properties of crystals are governed by the wave nature of electrons
+subject to a periodic potential. Analogous to electron systems, a photonic
+crystal has a periodic lattice structure whose constituent media have distinc-
+tive dielectric constants. Figure 5.33 illustrates examples of one-, two-, and
+three-dimensional photonic crystals.
+    When an electromagnetic wave interacts with a photonic crystal whose
+lattice constant is comparable to the wavelength, the refracted and reflected
+waves from the lattice elements undergo strong interference, and ultim
+
+Figure 5.3 context (silicon dispersion spectrum):
+                                             ω2
+                         ·                ¸
+                             1
+                    ∇×            ∇ × H(r) = 2 H(r).                (5.65)
+                           ǫr (r)             c
+
+Solving the wave equation together with the periodic boundary condition, we
+can obtain eigenvalues ω(k) and eigenfunctions Hk (r), where k is a Bloch wave
+vector lying in the Brillouin zone. The periodic boundary condition warrants
+an infinite number of discrete eigenvalues ωn (k) for each k, and ωn (k) is a
+196     5 Terahertz Optics
+
+continuous function for a given band index number n. The band structure of a
+photonic crystal refers to the information contained in the dispersion relation
+ωn (k). The wave equation is scalable, thus the basic con
+
+Figure 5.3 context (silicon dispersion spectrum):
+
+
+    Although they have not been called by this name, 1-D photonic crystals
+have been used as basic optical components such as mirrors, filters, and reso-
+nant cavities for a long time. Figure 5.34 shows a few examples of 1-D photonic
+crystal devices at THz frequencies. The devices are made of either polyethy-
+lene terephthalate (PET) or high-resistive silicon (Si). A distributed Bragg
+reflector (DBR) consists of multiple layers of alternating dielectric media, and
+has stopbands in which propagation of light is forbidden. Figure 5.34(b) and
+                           5.5 Artificial Materials at Terahertz Frequencies       197
+
+(c) show stopbands of the PET and the Si DBRs in their transmission spec-
+tra measured by THz-TDS. The resonant cavities are formed by two DBRs
+separated by an air
+
+Figure 5.3 context (silicon dispersion spectrum):
+separated by an air gap, and have cavity modes in the middle of the DBR
+stopbands. The cavity modes of the PET and Si microcavities are shown in
+Figure 5.34(e) and (f).
+
+
+
+
+Fig. 5.35. (a) 2-D photonic crystal with square lattice. w is the hole width and a is
+the lattice constant. (b) Photonic band structure of Si (n=3.41) for w/a=0.8. Solid
+and dashed lines indicate TE and TM bands, respectively. The unit of frequency
+is c/a, where c is the speed of light in free space. The inset shows the irreducible
+Brillouin zone of a 2-D square lattice. (c) Transmission spectra for TE-polarized light
+propagating in the Γ -X direction: solid lines for a=100 µm ,w=80 µm and dotted
+lines for a=125 µm, w=100 µm. The horizontal lines correspond to the calculated
+2-D TE band gap and the TE band gap in the Γ 
+
+Figure 5.3 context (silicon dispersion spectrum):
+using deep reactive ion etching [154]. Figure 5.35(b) depicts the photonic band
+structure of the square lattice (w/a = 0.8) for TE and TM polarizations. The
+TE polarization is perpendicular to the plane of the lattice, and the TM po-
+larization is parallel to the plane. The TE and TM band gaps are 0.10c/a and
+0.004c/a, respectively. Figure 5.35(c) shows the spectra of TE-polarized THz
+radiation for the samples of a=125 µm and a=100 µm. The stopbands of the
+two samples are clearly shown and consistent with the numerical calculations
+of the TE band gap.
+    In general, no confinement is imposed on light in the vertical direction
+of a 2-D photonic crystal. A parallel-plate waveguide can be employed to
+accomplish vertical confinement. As we discussed in section 5.4.4, a TEM
+mode in a parallel-
+
+Figure 5.3 context (silicon dispersion spectrum):
+accomplish vertical confinement. As we discussed in section 5.4.4, a TEM
+mode in a parallel-plate waveguide is not only bound in a narrow gap of
+conducting plates, but also is dispersionless. Figure 5.36(a) illustrates the
+schematic of a 2-D photonic bandgap structure embedded in a parallel-plate
+waveguide. The square lattice consists of SU-8 polymer (n = 1.7) cylinders.
+198    5 Terahertz Optics
+
+
+
+
+Fig. 5.36. (a) Schematic diagram of the THz transmission measurements of a 2-D
+photonic crystal, a square lattice of SU-8 polymer cylinders (n=1.7), embedded in
+a parallel-plate waveguide. The dielectric cylinders are 65-µm diameter and 70-µm
+high, and the lattice constant is 160 µm. (b) Transmission spectra for the 4-column
+and 60-column samples. The dotted lines show theoretical calculation
+
+Figure 5.3 context (silicon dispersion spectrum):
+Figure 5.36(b) shows the transmission spectra of 4-column and 60-column
+samples. SU-8 is relatively lossy at THz frequencies (α ∼
+                                                        = 18νT Hz cm−1 , where
+νT Hz is in THz), and hence absorption is discernible. It becomes stronger at
+higher frequencies and/or with more columns. The spectral features of the
+stopbands are consistent with the theoretical calculations depicted as dotted
+lines.
+    The transmission loss can be reduced by coating the dielectric cylinders
+with metal. Metallic photonic crystals are impractical in the optical region be-
+cause of large ohmic losses, but the effects are much smaller in the THz regime.
+                          5.5 Artificial Materials at Terahertz Frequencies   199
+
+Figure 5.37 shows the transmiss
+
+Figure 5.3 context (silicon dispersion spectrum):
+                          5.5 Artificial Materials at Terahertz Frequencies   199
+
+Figure 5.37 shows the transmission spectrum of a 2-D metallic photonic crys-
+tal. The gold coating on the cylinders (∼2.5-µm thick) is considerably thicker
+than the penetration depth of gold at THz frequencies (δ < 0.1 µm at 1 THz),
+thus the photonic bandgap structure is considered to be purely metallic.
+
+
+
+
+Fig. 5.38. THz devices based on 2-D metallic photonic crystal (a) Defect modes
+of two samples with point defects and a line defect. The square lattice (a=160 µm)
+consists of gold coated cylinders (70-µm diameter and 80=µm height). (Reprinted
+from [156]. c
+            °2007, IEEE) (b) Anomalous refraction from a superprism containing a
+hexagonal array (a=400 µm) of circular holes (360-µm diameter) in a 3
+
+Figure 5.3 context (silicon dispersion spectrum):
+than the penetration depth of gold at THz frequencies (δ < 0.1 µm at 1 THz),
+thus the photonic bandgap structure is considered to be purely metallic.
+
+
+
+
+Fig. 5.38. THz devices based on 2-D metallic photonic crystal (a) Defect modes
+of two samples with point defects and a line defect. The square lattice (a=160 µm)
+consists of gold coated cylinders (70-µm diameter and 80=µm height). (Reprinted
+from [156]. c
+            °2007, IEEE) (b) Anomalous refraction from a superprism containing a
+hexagonal array (a=400 µm) of circular holes (360-µm diameter) in a 305-µm thick
+Si wafer. (Reprinted from [157].)
+
+
+    A few examples of THz devices based on 2-D photonic crystals in a parallel-
+plate waveguide are shown in Fig. 5.38. Defects in a photonic crystal give rise
+to defect modes. Figure 5.38(a) 
+
+Figure 5.3 context (silicon dispersion spectrum):
+
+Fig. 5.38. THz devices based on 2-D metallic photonic crystal (a) Defect modes
+of two samples with point defects and a line defect. The square lattice (a=160 µm)
+consists of gold coated cylinders (70-µm diameter and 80=µm height). (Reprinted
+from [156]. c
+            °2007, IEEE) (b) Anomalous refraction from a superprism containing a
+hexagonal array (a=400 µm) of circular holes (360-µm diameter) in a 305-µm thick
+Si wafer. (Reprinted from [157].)
+
+
+    A few examples of THz devices based on 2-D photonic crystals in a parallel-
+plate waveguide are shown in Fig. 5.38. Defects in a photonic crystal give rise
+to defect modes. Figure 5.38(a) shows the sharp features of defect modes of
+two square lattice samples containing point defects and a line defect, respec-
+tively. An experimental demons
+
+Figure 5.3 context (silicon dispersion spectrum):
+Si wafer. (Reprinted from [157].)
+
+
+    A few examples of THz devices based on 2-D photonic crystals in a parallel-
+plate waveguide are shown in Fig. 5.38. Defects in a photonic crystal give rise
+to defect modes. Figure 5.38(a) shows the sharp features of defect modes of
+two square lattice samples containing point defects and a line defect, respec-
+tively. An experimental demonstration of the superprism effect is shown in
+Fig. 5.38(b). Since a photonic crystal is, in general, highly dispersive due to
+its complex band structure, a prism made of photonic crystal can exhibit
+a drastic change of refraction angle with a slight change of incident angle.
+This phenomenon is called the superprism effect. Certain superprism struc-
+tures even allow negative refraction. The spectrum of diffracted THz 
+
+Figure 5.3 context (silicon dispersion spectrum):
+This phenomenon is called the superprism effect. Certain superprism struc-
+tures even allow negative refraction. The spectrum of diffracted THz radiation
+shown in Fig. 5.38(b) displays an abrupt spectral shift as the angle is varied
+over a small range, the characteristic superprism effect.
+200     5 Terahertz Optics
+
+
+
+
+Fig. 5.39. Guided-wave propagation in a THz photonic crystal fiber. (a) Measured
+(dots) and calculated (solid line) THz waveform after propagating through a 2-cm
+long plastic photonic crystal fiber. The insets show the measured input waveform and
+an optical micrograph of the cross-section of the photonic crystal fiber with a high
+index defect. (b) Effective (dots: measured, solid line: calculated) and group (trian-
+gles: measured, dashed: calculated) indices. (Reprinted wi
+
+Figure 5.3 context (silicon dispersion spectrum):
+
+Fig. 5.39. Guided-wave propagation in a THz photonic crystal fiber. (a) Measured
+(dots) and calculated (solid line) THz waveform after propagating through a 2-cm
+long plastic photonic crystal fiber. The insets show the measured input waveform and
+an optical micrograph of the cross-section of the photonic crystal fiber with a high
+index defect. (b) Effective (dots: measured, solid line: calculated) and group (trian-
+gles: measured, dashed: calculated) indices. (Reprinted with permission from [158].
+ c
+°2002, American Institute of Physics.)
+
+
+    Another type of THz devices utilizing 2-D photonic crystals is photonic
+crystal fibers. The inset at the bottom of Fig. 5.39 shows the cross-section of
+a photonic crystal fiber made of HDPE tubes [158]. A high-index defect of
+HDPE is placed at the 
+
+[hecht-optics.pdf] Silicon permittivity data:
+       matter and radiant energy. Almost immediately after its in-            constituent atoms. He characterized the abilities of a body to
+       ception, speculation arose as to whether or not the same               emit and absorb electromagnetic energy by an emission coeffi-
+       technique could be extended into the optical region of the             cient el and an absorption coefficient al. Epsilon is the energy
+       spectrum. In 1958 Townes and Arthur L. Schawlow prophet-               per unit area per unit time emitted in a tiny wavelength range
+       ically set forth the general
+
+Found Sellmeier silicon dispersion:
+tering a dense rain?                        mine the index of refraction of quartz at 610.0 nm.
+
+            3.59 Fuchsin is a strong (aniline) dye, which in solution with alcohol       3.66* In 1871 Sellmeier derived the equation
+            has a deep red color. It appears red because it absorbs the green com-
+                                                                                                                                   Ajl2
+            ponent of the spectrum. (As you might expect, the surfaces of crystals                                n2 = 1 +   ^j l2 - l20j
+            of fuchsin reflect green light rather strongly.) Imagine that you have a
+            thin-walled hollow prism filled with this solution. What will the spec-
+                                                                                         where the Aj terms are constants and each l0j is the vacuum wave-
+            trum look like for incident white light? By the way, anomalous disper-
+     
+
+======================================================================
+4. COMPLEX REFRACTIVE INDEX EXTRACTION METHODS - SUMMARY
+======================================================================

@@ -1,0 +1,17 @@
+{
+  "delegation_id": "deleg_0f23447f",
+  "started": "2026-11-07 19:27:52",
+  "task_count": 1,
+  "model": null,
+  "provider": null,
+  "tasks": [
+    {
+      "index": 0,
+      "goal": "Analyze time-domain spectroscopy data to extract complex refractive index and transient plots",
+      "log": "/Users/scomi/.hermes/profiles/physicist/cache/delegation/live/deleg_0f23447f/task-0.log",
+      "status": "interrupted",
+      "exit_reason": "interrupted"
+    }
+  ],
+  "completed": "2026-11-07 20:00:49"
+}

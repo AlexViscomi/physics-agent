@@ -1,0 +1,9 @@
+{
+  "last_report_path": "/Users/scomi/.hermes/profiles/physicist/logs/curator/20261108-001140",
+  "last_run_at": "2026-11-08T00:11:40.332822+00:00",
+  "last_run_duration_seconds": 0.132028,
+  "last_run_summary": "auto: no changes; llm: skipped (consolidation off)",
+  "last_run_summary_shown_at": null,
+  "paused": false,
+  "run_count": 1
+}

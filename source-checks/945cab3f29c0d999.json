@@ -1,0 +1,1528 @@
+{
+  "identity": {
+    "root": "/Users/scomi/.hermes/hermes-agent",
+    "home": "/Users/scomi/.hermes/profiles/physicist",
+    "head": "8a33891bdd58c3e0795ebfb277bcdde1003e91ea",
+    "origin": "https://github.com/NousResearch/hermes-agent.git",
+    "branch": "main",
+    "channel": "main",
+    "embedded": null,
+    "branchOverride": false,
+    "channelProtocol": 1
+  },
+  "ts": 1794257084.09634,
+  "status": {
+    "supported": true,
+    "hermesRoot": "/Users/scomi/.hermes/hermes-agent",
+    "behind": 14435,
+    "commits": [
+      {
+        "sha": "a5664060c17d85c0cea322d1eaed6bae28f65097",
+        "summary": "chore(catalog): re-pin claude-subscription-directsdk to 0.3.5 (Fable 5.2, Mythos 5.2)",
+        "author": "unsupportedpastels",
+        "at": 1794256390000
+      },
+      {
+        "sha": "c88a8bd1dc74926be19c373c000a519169fd6ad1",
+        "summary": "chore: map contributor email for pawelsu8",
+        "author": "alt-glitch",
+        "at": 1794256318000
+      },
+      {
+        "sha": "3d7de724b86e61d3f7d0defd7ce6cbac8cd0d6a9",
+        "summary": "refactor(agent): the external-CLI login check reads the profile directly",
+        "author": "alt-glitch",
+        "at": 1794256318000
+      },
+      {
+        "sha": "ee95e4fb55c3340c8d6c7127522377693ad3973b",
+        "summary": "fix(auth): external-process plugins get a re-login hint that works",
+        "author": "Paweł Suchocki",
+        "at": 1794256318000
+      },
+      {
+        "sha": "e8af936993677cff244ef56e2b6b23d699876ec8",
+        "summary": "docs: the example config and receipt docs match the new cold-boot default",
+        "author": "Teknium",
+        "at": 1794256079000
+      },
+      {
+        "sha": "91582993ac1fe62d45953400deb171aa1092fd70",
+        "summary": "fix(telegram): answer messages sent while the gateway was off",
+        "author": "Teknium",
+        "at": 1794256079000
+      },
+      {
+        "sha": "4c11aea4511123159785d5422e2dbba3867a4756",
+        "summary": "test(gateway): the trampoline reap check counts only the launcher chain",
+        "author": "Teknium",
+        "at": 1794254492000
+      },
+      {
+        "sha": "fc86fb39a1ffb2071e0bcda4e7f837e7d79e05b8",
+        "summary": "fix(ci): desktop Pre-build setup survives a slow R2 day (30 -> 60 min)",
+        "author": "Teknium",
+        "at": 1794252284000
+      },
+      {
+        "sha": "1d70b4a4891b549da1ca8ee80e3b4f15ae7d593c",
+        "summary": "chore: drop the last Honcho leftovers from core",
+        "author": "kshitijk4poor",
+        "at": 1794251970000
+      },
+      {
+        "sha": "6933155eafe49da75c8c632722adb57caaff197d",
+        "summary": "refactor(memory): take the Honcho-specific code out of core",
+        "author": "kshitijk4poor",
+        "at": 1794249978000
+      },
+      {
+        "sha": "18ac1d528f36face9eb0b108cd9668f10b29c589",
+        "summary": "fix(desktop-update-e2e): the relaunched app is the packaged exe, not its crash handler",
+        "author": "Teknium",
+        "at": 1794249357000
+      },
+      {
+        "sha": "ac84ac35552c619001e224bbd8ad582b57ebc747",
+        "summary": "test(tools): the concurrent uncached-probe test gets a probe budget a loaded runner cannot exhaust",
+        "author": "Teknium",
+        "at": 1794249325000
+      },
+      {
+        "sha": "6a3bd6725915a8384045cc1328101748c4edd254",
+        "summary": "fix(tools): uncached check_fn probes answer for their own caller, never a shared run",
+        "author": "Teknium",
+        "at": 1794249325000
+      },
+      {
+        "sha": "ea909b1ac16f34ae0a5090a4493d39203072c57c",
+        "summary": "fix(tools): a settled or never-started check_fn probe leaves the in-flight table",
+        "author": "Teknium",
+        "at": 1794249325000
+      },
+      {
+        "sha": "53b39256a693d345b9d484b0c7c7e13faebdf84b",
+        "summary": "fix(tools): concurrent cold builds share one probe for a wedged check_fn",
+        "author": "Teknium",
+        "at": 1794249325000
+      },
+      {
+        "sha": "eea1579ed8b27d8ad14133b5733ed630834dcbf0",
+        "summary": "fix(tools): the check_fn probe thread is bound at import, not looked up per call",
+        "author": "Teknium",
+        "at": 1794249325000
+      },
+      {
+        "sha": "8bf50cbdf9d841b2bbb22a33117f0519a3fe1815",
+        "summary": "fix(tools): bound a check_fn probe so a wedged availability check cannot hang the turn",
+        "author": "salch-cred",
+        "at": 1794249325000
+      },
+      {
+        "sha": "cacad9510e16ff0dc726ebf97d192033ed218b4c",
+        "summary": "ci: side-branch dispatch cancel covers branches only; README matches",
+        "author": "Teknium",
+        "at": 1794248054000
+      },
+      {
+        "sha": "339989f8db03e250586018f5c58ed41c1f8b7dc3",
+        "summary": "ci: a re-dispatch on a side branch replaces its stale run",
+        "author": "Teknium",
+        "at": 1794248054000
+      },
+      {
+        "sha": "aa5fb1cc952e26f207b6ec695ab3756f5d029cb4",
+        "summary": "test(e2e): the PTY harness launches the prebuilt TUI bundle",
+        "author": "Teknium",
+        "at": 1794247404000
+      },
+      {
+        "sha": "59464e03902a857e2f6771069c38d6905e32a285",
+        "summary": "test(e2e): the PTY harness keeps the PM tool store it was given",
+        "author": "Teknium",
+        "at": 1794247404000
+      },
+      {
+        "sha": "e790d946d8a62020c18ffcb37acab8d215ca386b",
+        "summary": "plugin-catalog: bump honcho to 1.2.0 (pin 894b883)",
+        "author": "ajspig",
+        "at": 1794247127000
+      },
+      {
+        "sha": "392f551498d0832ec99be520fcbfd398e3f9b7aa",
+        "summary": "fix(gateway): a bare host:port proxy with no secret keeps the real error text",
+        "author": "Teknium",
+        "at": 1794247010000
+      },
+      {
+        "sha": "557c9b0c52b48fe5aec7cb1f931b935f26acad82",
+        "summary": "refactor(state): share the entry rekey, prove the API resume after a rename",
+        "author": "kshitijk4poor",
+        "at": 1794246477000
+      },
+      {
+        "sha": "2e1b3558f0c6c20cdd76a614d723cfa314d3279c",
+        "summary": "fix(state): rekey API binding receipts on profile rename",
+        "author": "qby",
+        "at": 1794246477000
+      },
+      {
+        "sha": "5ad08e106c89b4a91c4bdf24934772a48d764f2a",
+        "summary": "test(desktop): run the offline dir-preparation test only where dir skips every download",
+        "author": "Teknium",
+        "at": 1794246268000
+      },
+      {
+        "sha": "9ffa8c63c19db1731edf4ce8b750a3f9ac98e06d",
+        "summary": "fix(desktop): build the unpacked --dir package without GitHub release assets",
+        "author": "Teknium",
+        "at": 1794246268000
+      },
+      {
+        "sha": "546f3b3032d6e21e72dc5240091da1275005d847",
+        "summary": "fix(gateway): a live observe session stored before the shared flag still resumes for its members",
+        "author": "Teknium",
+        "at": 1794245529000
+      },
+      {
+        "sha": "adc5c561dfc5a4a167bfe441494e0951840f775d",
+        "summary": "fix(gateway): /resume in a Telegram observe group cannot take over a co-member's per-user session",
+        "author": "kshitijk4poor",
+        "at": 1794245529000
+      },
+      {
+        "sha": "13128bd5e339999d81a08503301eeb25231cc9fc",
+        "summary": "fix(gateway): keep the no-op \"Compression refused\" warning off chat surfaces",
+        "author": "Tranquil-Flow",
+        "at": 1794245211000
+      },
+      {
+        "sha": "03f348e401b0d12620d9ef71b8571124b4031c4a",
+        "summary": "fix(agent): hide MiniMax-M3 namespaced <mm:think> reasoning tags",
+        "author": "Teknium",
+        "at": 1794245211000
+      },
+      {
+        "sha": "489135a421216706740ea6b51c9ebb5ca8c60137",
+        "summary": "fix(gateway): an infinite connect-timeout override cannot break a secondary profile's boot",
+        "author": "Teknium",
+        "at": 1794245168000
+      },
+      {
+        "sha": "f1374068180105b082c959c9371ac73f3b24d61b",
+        "summary": "fix(gateway): a slow multi-profile Type=notify boot extends systemd's start deadline per secondary profile",
+        "author": "Teknium",
+        "at": 1794245168000
+      },
+      {
+        "sha": "96c45f60ffe42301038c55ad31cb6e19ad9c8440",
+        "summary": "fix(gateway): a wake claimed just before a restart drain runs instead of settling unrun",
+        "author": "Teknium",
+        "at": 1794245135000
+      },
+      {
+        "sha": "bcf7dffeddded34ec1285a8d30aecf8e83ca502e",
+        "summary": "refactor(gateway): read alias_endpoint_applied as the field it is",
+        "author": "Teknium",
+        "at": 1794244592000
+      },
+      {
+        "sha": "f5e0efbd5743bee36c6b2d1626bc14a915a30505",
+        "summary": "refactor(gateway): take session override ownership from the switch result",
+        "author": "Teknium",
+        "at": 1794244592000
+      },
+      {
+        "sha": "0d046a1c209bab21ccd54879d14007939b50c99d",
+        "summary": "fix(gateway): read the managed OAuth host through the profile's secret scope",
+        "author": "Teknium",
+        "at": 1794244592000
+      },
+      {
+        "sha": "cafb46b035ab22b2d005045529b92091a7fdb375",
+        "summary": "fix(gateway): a session /model Codex route follows an account switch on any managed host",
+        "author": "Teknium",
+        "at": 1794244592000
+      },
+      {
+        "sha": "7bac1f53db3350141dae955e874581b366068187",
+        "summary": "fix(gateway): refresh managed OAuth credentials in session overrides",
+        "author": "Jean Spector",
+        "at": 1794244592000
+      },
+      {
+        "sha": "d70cbc5205655b085c17918f993729abe8a58621",
+        "summary": "test(e2e): an interactive title call still reaches its pinned endpoint with its own key",
+        "author": "Teknium",
+        "at": 1794243999000
+      },
+      {
+        "sha": "2aaaa292d1e77f503371c283e64b5e357fb2a6d2",
+        "summary": "test(e2e): release-only cells follow one-shot runs skipping the title call",
+        "author": "Teknium",
+        "at": 1794243999000
+      },
+      {
+        "sha": "927dba28c37b7d328b2fc9d2c182075dcb381fe9",
+        "summary": "plugin-catalog: add subnano (maintainer copy of #150754)",
+        "author": "teknium1",
+        "at": 1794242726000
+      },
+      {
+        "sha": "8719a66ef8e7e2a1bd705d595767874c66fd8a48",
+        "summary": "ci: limit the ajv declaration separator to ':' (drop '=>')",
+        "author": "teknium1",
+        "at": 1794242219000
+      },
+      {
+        "sha": "267ab847fd4bc4ab908b7a1e3a80af0ba7182edc",
+        "summary": "ci: read the candidate file as utf-8-sig (BOM-tolerant)",
+        "author": "teknium1",
+        "at": 1794242219000
+      },
+      {
+        "sha": "aa711165dda2121810b6b76e4e667b2787e1f6c5",
+        "summary": "ci: exempt the ajv meta-schema by declaration in Python, not a grep lookbehind",
+        "author": "teknium1",
+        "at": 1794242219000
+      },
+      {
+        "sha": "ae6a219527ec96358b95e3f574db255efec22280",
+        "summary": "ci: pin the ajv exemption to the schema-declaration prefix",
+        "author": "teknium1",
+        "at": 1794242219000
+      },
+      {
+        "sha": "a81232342b6ab3f9c7bed62869340cd2702ff0c0",
+        "summary": "fix(ci): the catalog self-updater gate ignores ajv's bundled meta-schema URL",
+        "author": "teknium1",
+        "at": 1794242219000
+      },
+      {
+        "sha": "6cff782b8d081a0ed382eaf75c432d452cd452cc",
+        "summary": "fix(plugin-catalog): accept the published catalog past 2 MiB",
+        "author": "Eva",
+        "at": 1794238868000
+      },
+      {
+        "sha": "9dcf7714df7a0d49c335925d12d4b017274ee355",
+        "summary": "Merge pull request #151885 from NousResearch/sid/catalog-attestation-gate",
+        "author": "Siddharth Balyan",
+        "at": 1794234028000
+      },
+      {
+        "sha": "8a5a7ace84ca34e655a73f328701e1e9e1eb555c",
+        "summary": "chore: map contributor email for familiarcow",
+        "author": "alt-glitch",
+        "at": 1794232048000
+      },
+      {
+        "sha": "bbec08ffc0edf0aa320b68727011582e3eddccc9",
+        "summary": "fix(gateway): an adopted chat drops any provider pseudo-address, not only process://",
+        "author": "alt-glitch",
+        "at": 1794232048000
+      },
+      {
+        "sha": "37379fe5a7f4d8b5d8ccdb48e05b9483b22db3eb",
+        "summary": "fix(gateway): an adopted chat on an external-process provider drops the provider's process:// address",
+        "author": "cow9r",
+        "at": 1794232048000
+      },
+      {
+        "sha": "496706271914b585f402bfd070b01070cf289553",
+        "summary": "chore: map contributor email for fengyufuyao",
+        "author": "alt-glitch",
+        "at": 1794232005000
+      },
+      {
+        "sha": "a32fe1f69793a89f649795391647ad1dd2ab5361",
+        "summary": "test(agent): pin the image-part scan to the two #149107 invariants",
+        "author": "alt-glitch",
+        "at": 1794232005000
+      },
+      {
+        "sha": "8c5df201c57a8da6dbf0e2ff4de57486cbe08c6d",
+        "summary": "test(agent): add regression tests for image-part type detection",
+        "author": "fengyufuyao",
+        "at": 1794232005000
+      },
+      {
+        "sha": "c015519d7cb1ba75f473b0e558d71711940a10bf",
+        "summary": "fix(agent): guard non-string image part type in _contains_image",
+        "author": "fengyufuyao",
+        "at": 1794232005000
+      },
+      {
+        "sha": "05d92d3350d62aff2a3db55bfe6844b90b937f20",
+        "summary": "fix(dev): just docs-check ignores hand edits and leaves the real index alone",
+        "author": "alt-glitch",
+        "at": 1794231996000
+      },
+      {
+        "sha": "1c5312789d30e69465bd878b1747d452ae50fbd0",
+        "summary": "fix(dev): just docs-check runs on a laptop and its files start the docs job",
+        "author": "alt-glitch",
+        "at": 1794231996000
+      },
+      {
+        "sha": "06234d5c510878c74243f212ca1992ddc1306d4d",
+        "summary": "ci(termux): termux-verify stages its payload and runs its contracts through just",
+        "author": "alt-glitch",
+        "at": 1794231996000
+      },
+      {
+        "sha": "9b4e66d5f7a31b3a6d44fd294174b018b9e6daeb",
+        "summary": "ci(desktop): the desktop E2E and bundle smoke installs run just recipes",
+        "author": "alt-glitch",
+        "at": 1794231996000
+      },
+      {
+        "sha": "47fb16ee68ff2b6b73ecb92ea23ab3107d6c67a4",
+        "summary": "ci(docs): docs-site-checks and deploy-site run the docs recipes",
+        "author": "alt-glitch",
+        "at": 1794231996000
+      },
+      {
+        "sha": "57122445397ce4313de04723f5767c9514e9d4c3",
+        "summary": "chore: map contributor email for enckequity",
+        "author": "alt-glitch",
+        "at": 1794231571000
+      },
+      {
+        "sha": "6897399c1b5617be9dc6ae3f0524eff8f7a1cac4",
+        "summary": "fix(agent): honor should_fallback=False on auth verdicts",
+        "author": "enckequity",
+        "at": 1794231571000
+      },
+      {
+        "sha": "4ba6e7ef8aca0b3fe81e81a338350584283c0db1",
+        "summary": "fix(ci): an attested file still goes through the self-updater gate",
+        "author": "alt-glitch",
+        "at": 1794231467000
+      },
+      {
+        "sha": "e82a44fcc6aebac07bdb09b9309ca9c0ab0795f8",
+        "summary": "fix(ci): the plugin catalog gate verifies attested binaries",
+        "author": "alt-glitch",
+        "at": 1794230818000
+      },
+      {
+        "sha": "d478c8ffc66cd7e1ab6e38e16d04491d293dffa7",
+        "summary": "Merge pull request #151877 from NousResearch/sid/just-ci-scripts",
+        "author": "Siddharth Balyan",
+        "at": 1794230587000
+      },
+      {
+        "sha": "c042454317b477d7db0a8ad258d63770eac73086",
+        "summary": "fix(ci): catalog fields cross as JSON; a uv.lock timeout keeps its report",
+        "author": "alt-glitch",
+        "at": 1794229330000
+      },
+      {
+        "sha": "34acabf0e681e9432059d1a060c78cc043becc0f",
+        "summary": "chore: map contributor email for TheVilfer",
+        "author": "Teknium",
+        "at": 1794228658000
+      },
+      {
+        "sha": "d167592bcfb08bc170477b254f35c40a33af71c3",
+        "summary": "chore(catalog): review disclosure for better-tg-cli",
+        "author": "Teknium",
+        "at": 1794228658000
+      },
+      {
+        "sha": "209cfd6ae7b385e99196ce5ba66da6fb78eabdb0",
+        "summary": "feat(plugin-catalog): add better-tg-cli",
+        "author": "Sergei Polin",
+        "at": 1794228658000
+      },
+      {
+        "sha": "a270b24bab474b3a7bdc51c24d918cec086fe9bc",
+        "summary": "Merge pull request #151839 from NousResearch/sid/just-ci-core",
+        "author": "Siddharth Balyan",
+        "at": 1794228541000
+      },
+      {
+        "sha": "adebd646a94a6bae5e7cc5a869c80b94c48ca12c",
+        "summary": "fix(agent): one-shot sessions skip the session auto-title call",
+        "author": "Siddharth Balyan",
+        "at": 1794227851000
+      },
+      {
+        "sha": "e704d44c22516501e4457c3c7b7ee58357f3c354",
+        "summary": "test(tui): prove /fast ultrafast in a real slash worker uses the session endpoint",
+        "author": "Siddharth Balyan",
+        "at": 1794227827000
+      },
+      {
+        "sha": "26bdf3f87128b05d515ab1db8a6a96a06fc21e0f",
+        "summary": "fix(tui): seed the slash worker's CLI with the session's resolved base URL",
+        "author": "Siddharth Balyan",
+        "at": 1794227827000
+      },
+      {
+        "sha": "8054696ad403f21c374d8e8ef41703b69f88c13a",
+        "summary": "fix(models): fingerprint the executable a process provider actually launches",
+        "author": "Siddharth Balyan",
+        "at": 1794227804000
+      },
+      {
+        "sha": "9bad0a624b5cae6e7fafb0182b6dbe1528d634cf",
+        "summary": "fix(models): key a process provider's catalog cache on its own files only",
+        "author": "Siddharth Balyan",
+        "at": 1794227804000
+      },
+      {
+        "sha": "8bc11560a55ae406613dd070cbcbf9aab086f5d8",
+        "summary": "fix(providers): read plugins.disabled on refresh only after a scan skipped a plugin",
+        "author": "Siddharth Balyan",
+        "at": 1794227780000
+      },
+      {
+        "sha": "82f016a6a2b0712b87ee110c100f92f943531fcb",
+        "summary": "fix(providers): rescan a home's provider plugins when plugins.disabled changes",
+        "author": "Siddharth Balyan",
+        "at": 1794227780000
+      },
+      {
+        "sha": "39b2549cfd62d5aa86368920c759c72f3399b9fb",
+        "summary": "refactor(providers): share one manifest reader for the kind and disabled gates",
+        "author": "Siddharth Balyan",
+        "at": 1794227780000
+      },
+      {
+        "sha": "45e8fb4b596168cfdc69f8aef4e3fcd2e083203b",
+        "summary": "fix(providers): honour plugins.disabled when importing filesystem model-provider plugins",
+        "author": "liuhao1024",
+        "at": 1794227780000
+      },
+      {
+        "sha": "c27a14e31d955b8c57bbe3c41c54ee202b68bc17",
+        "summary": "refactor(agent): trim the max_tokens opt-in to one kw_only field and two tests",
+        "author": "Siddharth Balyan",
+        "at": 1794227755000
+      },
+      {
+        "sha": "ff3bf0f2ca525bd843f8e55534c7a1863d316247",
+        "summary": "fix(agent): let a provider profile opt into auxiliary max_tokens forwarding",
+        "author": "liuhao1024",
+        "at": 1794227755000
+      },
+      {
+        "sha": "d8ed14f2da1c40c995a2d625fb93e2f975340699",
+        "summary": "ci: a justfile or hermes-python change runs every lane",
+        "author": "alt-glitch",
+        "at": 1794227731000
+      },
+      {
+        "sha": "db7dbac227598dca7ba463824edff9bebad058ce",
+        "summary": "fix(agent): preserve external-process client errors",
+        "author": "KoNit-K",
+        "at": 1794227731000
+      },
+      {
+        "sha": "94b7deed4b18e4e39ca1469daac444bce9c7e5c2",
+        "summary": "fix(dev): hermes-python takes the HERMES_PYTHON shortcut only on a runner",
+        "author": "alt-glitch",
+        "at": 1794227321000
+      },
+      {
+        "sha": "8c1a9c0b6da872cca5083b98a7a1022edc3dfb4b",
+        "summary": "plugin-catalog: hermes-cloud-file-manager v0.7.0",
+        "author": "EVA",
+        "at": 1794224886000
+      },
+      {
+        "sha": "1c0ffeaa91749c53d2e7b7dddbee78c1f248f979",
+        "summary": "chore(catalog): review disclosure for quegly",
+        "author": "Teknium",
+        "at": 1794224799000
+      },
+      {
+        "sha": "481603a6a686249f978a4565dddaab3b5bc94fba",
+        "summary": "plugin-catalog: quegly 1.1.0 (pin 6a16be8)",
+        "author": "Nico",
+        "at": 1794224799000
+      },
+      {
+        "sha": "bc82576811e6c2deb14d9fe328a7c1875cab614d",
+        "summary": "plugin-catalog: add quegly",
+        "author": "Nico",
+        "at": 1794224799000
+      },
+      {
+        "sha": "ae19a7ef397e1b5791050096777f32820d2cf1c9",
+        "summary": "plugin-catalog: bump plan-mode to 1.3.1",
+        "author": "Eva",
+        "at": 1794224780000
+      },
+      {
+        "sha": "07c1f78e61ba5af17bf690d499db8dbeb605b871",
+        "summary": "plugin-catalog: bump plan-mode to 1.3.0",
+        "author": "Eva",
+        "at": 1794224780000
+      },
+      {
+        "sha": "8ad558ee35b93b1a0a4701389978f40d2215d408",
+        "summary": "plugin-catalog: bump plan-mode to 1.2.0",
+        "author": "EVA",
+        "at": 1794224780000
+      },
+      {
+        "sha": "d644cc699b052c1f4567ac6293edffd87f32bcb5",
+        "summary": "plugin-catalog: bump plan-mode to 1.1.1",
+        "author": "Eva",
+        "at": 1794224780000
+      },
+      {
+        "sha": "99bdf1429925ca18f96935867df0dea4667fc4b3",
+        "summary": "plugin-catalog: bump emotion-chip to 0.3.0",
+        "author": "Eva",
+        "at": 1794224759000
+      },
+      {
+        "sha": "55333b888a7e3e9b96a51bca8a71efbcc46913e7",
+        "summary": "plugin-catalog: bump emotion-chip to 0.2.1",
+        "author": "Eva",
+        "at": 1794224759000
+      },
+      {
+        "sha": "65eb67ad76f42fa7485d1ea2302b40dc22687e2c",
+        "summary": "plugin-catalog: bump emotion-chip to 0.2.0",
+        "author": "Eva",
+        "at": 1794224759000
+      },
+      {
+        "sha": "faaef5b8cd75296ec3f4dc8893ce9816bb04182f",
+        "summary": "plugin-catalog: bump emotion-chip to 0.1.1",
+        "author": "Eva",
+        "at": 1794224759000
+      },
+      {
+        "sha": "ace9d8131267150fa42daf59abef88e98e369cd9",
+        "summary": "Merge pull request #151765 from NousResearch/sid/just-recipes",
+        "author": "Siddharth Balyan",
+        "at": 1794224631000
+      },
+      {
+        "sha": "3cfeaa64a437a8fdd45152f1096e251f2586db09",
+        "summary": "chore: map contributor email for SebaWag",
+        "author": "Teknium",
+        "at": 1794224265000
+      },
+      {
+        "sha": "7c72621158044622a755ba7ef88454a25eb1747d",
+        "summary": "samskara: re-pin to d807e87 (validator-clean, environment-independent tests)",
+        "author": "Sebastian Wagner",
+        "at": 1794224265000
+      },
+      {
+        "sha": "83dcbd379abc153ffbcc0cc9e37c73333ffc7c7c",
+        "summary": "samskara: re-pin to 8234b77 (no env LLM fallback, secret scope for credentials)",
+        "author": "Sebastian Wagner",
+        "at": 1794224265000
+      },
+      {
+        "sha": "4112baa94b3771e8bb90d8583e4dd953d9ce7fb8",
+        "summary": "plugin-catalog: samskara — repin to the commit that adds the recorded demo (code unchanged, 0.3.0)",
+        "author": "Sebastian Wagner",
+        "at": 1794224265000
+      },
+      {
+        "sha": "080fa6bfc35ab582f13ed3d75e0af81998641701",
+        "summary": "plugin-catalog: samskara 0.3.0 — zero-setup embedded backend",
+        "author": "Sebastian Wagner",
+        "at": 1794224265000
+      },
+      {
+        "sha": "f74d8ad4399cf4c2b1762fc3accd14ba35ff26f1",
+        "summary": "plugin-catalog: samskara 0.2.1 — honest recall timing, CI, bench, failure tests",
+        "author": "Sebastian Wagner",
+        "at": 1794224265000
+      },
+      {
+        "sha": "54413d61b3ccf0e0e100b0edca0696fd6e5c316e",
+        "summary": "plugin-catalog: samskara — new pin (demo assets), requires_hermes, image and screenshots",
+        "author": "Sebastian Wagner",
+        "at": 1794224265000
+      },
+      {
+        "sha": "165b4454eadf9878ab6f192d4ed83c42fca93851",
+        "summary": "plugin-catalog: add samskara (relational memory provider)",
+        "author": "Sebastian Wagner",
+        "at": 1794224265000
+      },
+      {
+        "sha": "b2d20ab4b22e819510bee29f3c9176f37f1b1eda",
+        "summary": "chore: map contributor email for Surajkumar5050",
+        "author": "Teknium",
+        "at": 1794224159000
+      },
+      {
+        "sha": "9ec59d248cf8683bf2baed0774d8474940913987",
+        "summary": "chore(catalog): review disclosure for restoreproof",
+        "author": "Teknium",
+        "at": 1794224159000
+      },
+      {
+        "sha": "eb589d6351198b661f5256beb1f2b1e61fd8de9d",
+        "summary": "plugin-catalog: re-pin restoreproof to 02615fb (review fixes, more databases)",
+        "author": "Suraj Kumar Sahoo",
+        "at": 1794224159000
+      },
+      {
+        "sha": "3a7d6a68c166dca8ae2ee8cf344bdc11929cfe37",
+        "summary": "feat(plugin-catalog): add restoreproof plugin",
+        "author": "Suraj Kumar Sahoo",
+        "at": 1794224159000
+      },
+      {
+        "sha": "16f4ada1174f777da0169c5a4026fa310bc552cb",
+        "summary": "chore: map contributor email for vcruz305",
+        "author": "Teknium",
+        "at": 1794224126000
+      },
+      {
+        "sha": "ef9ff51fb15addfb945f706441941d97825d2281",
+        "summary": "feat(plugin-catalog): bump hermes-roam to 0.5.6 (auto sync under Hermes 0.23)",
+        "author": "vcruz305",
+        "at": 1794224126000
+      },
+      {
+        "sha": "2d97ea0d3cda88d8adb30f51d63f4ed02418ad71",
+        "summary": "feat(plugin-catalog): hermes-roam card image",
+        "author": "vcruz305",
+        "at": 1794224126000
+      },
+      {
+        "sha": "5dd39e30aae9e1e8a5383e50dacfac38fba7630c",
+        "summary": "feat(plugin-catalog): bump hermes-roam to 0.5.5 (Windows fixes)",
+        "author": "vcruz305",
+        "at": 1794224126000
+      },
+      {
+        "sha": "b48823dc525a86a76f561dd1aeba1b633b346e3f",
+        "summary": "hermes-roam: re-pin 0.5.4 (Windows fixes)",
+        "author": "vcruz305",
+        "at": 1794224126000
+      },
+      {
+        "sha": "8cdf19f495402616b8b8b311327042109a662437",
+        "summary": "feat(plugin-catalog): bump hermes-roam to 0.5.3 (review fixes)",
+        "author": "vcruz305",
+        "at": 1794224126000
+      },
+      {
+        "sha": "3bacd0d8dbe26a65de8f374eb88cb225bdc17fab",
+        "summary": "feat(plugin-catalog): pin hermes-roam README refresh",
+        "author": "vcruz305",
+        "at": 1794224126000
+      },
+      {
+        "sha": "db5c00ccb76c887bcb470679b26483a98e425288",
+        "summary": "feat(plugin-catalog): bump hermes-roam to 0.5.2",
+        "author": "vcruz305",
+        "at": 1794224126000
+      },
+      {
+        "sha": "3ae500d60362df6ed2578243a64370b154b214c3",
+        "summary": "feat(plugin-catalog): bump hermes-roam to 0.5.1",
+        "author": "vcruz305",
+        "at": 1794224126000
+      },
+      {
+        "sha": "981be2ff1de4d10109417f8f573ef08bbde27227",
+        "summary": "feat(plugin-catalog): bump hermes-roam to 0.5.0",
+        "author": "vcruz305",
+        "at": 1794224126000
+      },
+      {
+        "sha": "9a8b4b9da0861bd989b5b36e14b904ffb684dc00",
+        "summary": "feat(plugin-catalog): bump hermes-roam to 0.4.1",
+        "author": "vcruz305",
+        "at": 1794224126000
+      },
+      {
+        "sha": "c80e435d7791498aab6e1ac0e682848c8195b4cb",
+        "summary": "feat(plugin-catalog): add hermes-roam plugin",
+        "author": "vcruz305",
+        "at": 1794224126000
+      },
+      {
+        "sha": "e807747172d981277d8a11f1adcd40678fa91d25",
+        "summary": "chore: map contributor email for Justnevo",
+        "author": "Teknium",
+        "at": 1794224092000
+      },
+      {
+        "sha": "96278f3805580a0daf630820f0db41ad2b9f7cbd",
+        "summary": "Update BuildPilot catalog source commit",
+        "author": "root",
+        "at": 1794224092000
+      },
+      {
+        "sha": "a6e513ac557bdc02112010bb0ec2b641084ecb38",
+        "summary": "Update BuildPilot catalog source commit",
+        "author": "root",
+        "at": 1794224092000
+      },
+      {
+        "sha": "abfca82e89b7077c824010dbb0b80064adf5c639",
+        "summary": "Add BuildPilot plugin to catalog",
+        "author": "nevo",
+        "at": 1794224092000
+      },
+      {
+        "sha": "2bbccd453a79d57d3fa8c3f073d13f3c0d0d8df0",
+        "summary": "chore: map contributor email for memeshee",
+        "author": "Teknium",
+        "at": 1794224058000
+      },
+      {
+        "sha": "ba08640a40d857eebf1bb733d51d131e348b0b7b",
+        "summary": "chore(catalog): review disclosure for recall",
+        "author": "Teknium",
+        "at": 1794224058000
+      },
+      {
+        "sha": "dc55013b0ded59bf6851149e08e48f66720199d9",
+        "summary": "recall: re-pin to 99c9a6a (search filters in the query)",
+        "author": "memeshe",
+        "at": 1794224058000
+      },
+      {
+        "sha": "5acd16c3987e542886d08315fc4002e58059b228",
+        "summary": "recall: re-pin to 40abe2d (review fixes — resolved-path read policy, Hermes home refused, defaults match code)",
+        "author": "memeshe",
+        "at": 1794224058000
+      },
+      {
+        "sha": "91c10fc34090284976a3cc66c5a24f85e109f81d",
+        "summary": "recall: re-pin (refresh scoping + denylist hardening)",
+        "author": "memeshe",
+        "at": 1794224058000
+      },
+      {
+        "sha": "c6edbf0a64283e7ac5703c7a5fa9160cc30e4c2b",
+        "summary": "recall: re-pin after a log-wording commit",
+        "author": "memeshe",
+        "at": 1794224058000
+      },
+      {
+        "sha": "bde920f7b7ab938f9c38ee52b62e655b1cf5c7bd",
+        "summary": "plugin-catalog: add recall — local file recall (index, search, open, forget)",
+        "author": "memeshe",
+        "at": 1794224058000
+      },
+      {
+        "sha": "3dd0dc5f1757a9275b2e9e469c2f2e1ab0d19d10",
+        "summary": "chore: map contributor email for julian-saint-work",
+        "author": "Teknium",
+        "at": 1794224022000
+      },
+      {
+        "sha": "ab113589009365dbfbfecfd8e6aab9d421ae320c",
+        "summary": "catalog: clarify follow-up boundary and update acceptance",
+        "author": "Julian Saint",
+        "at": 1794224022000
+      },
+      {
+        "sha": "9406575610463e1e0ca20d65107d5a5467d68239",
+        "summary": "catalog: pin plugin_foundry 0.1.5 at reviewed source",
+        "author": "Julian Saint",
+        "at": 1794224022000
+      },
+      {
+        "sha": "5d56aedec20c1fcc4f5929173c4b46b22ac805bf",
+        "summary": "catalog: pin plugin_foundry 0.1.4 at reviewed source",
+        "author": "Julian Saint",
+        "at": 1794224022000
+      },
+      {
+        "sha": "67b810143a0e1703689531a5ca68db6513d74231",
+        "summary": "catalog: point plugin_foundry at transferred repository",
+        "author": "Julian Saint",
+        "at": 1794224022000
+      },
+      {
+        "sha": "9ecf27d31c05c4994f914bf0bd7448b54b8e0fa8",
+        "summary": "catalog: plugin_foundry 0.1.1, confined paths and pre_tool_call approval",
+        "author": "julian-saint-work",
+        "at": 1794224022000
+      },
+      {
+        "sha": "d0c6bc60d2d067a9cdd5f11de05b0840c86aa6e2",
+        "summary": "Pin to current repository head",
+        "author": "julian-saint-work",
+        "at": 1794224022000
+      },
+      {
+        "sha": "c5a72bca22bd9b631e6a005759008e5e095b2b53",
+        "summary": "Pin to latest repository commit",
+        "author": "julian-saint-work",
+        "at": 1794224022000
+      },
+      {
+        "sha": "40f9cf874bc5186bad5ae900e283810626d5ea78",
+        "summary": "Pin to latest repository commit",
+        "author": "julian-saint-work",
+        "at": 1794224022000
+      },
+      {
+        "sha": "b2d6db89a79e139e7790610d4030549fa9a2c585",
+        "summary": "Add Plugin Foundry catalog entry",
+        "author": "julian-saint-work",
+        "at": 1794224022000
+      },
+      {
+        "sha": "57f9371a157fa21a121b4e47ad4896d2265afafe",
+        "summary": "chore: map contributor email for vladyslavpatrick",
+        "author": "Teknium",
+        "at": 1794223985000
+      },
+      {
+        "sha": "e25b1838bb4b94cd2eb2c0d33b14146c1f19e1ff",
+        "summary": "chore: re-pin mflow to 9e6428e (untrusted server gate)",
+        "author": "vladyslavpatrick",
+        "at": 1794223985000
+      },
+      {
+        "sha": "8612a5c7d50c420d0e945998fde286a275e1c059",
+        "summary": "Add mFlow plugin to catalog",
+        "author": "vladyslavpatrick",
+        "at": 1794223985000
+      },
+      {
+        "sha": "10feb8731f19a3ee4c2d052751bac56f8ba0016d",
+        "summary": "chore: map contributor email for skeptical-agency",
+        "author": "Teknium",
+        "at": 1794223945000
+      },
+      {
+        "sha": "a6177549176cc4efe8aa039d81b83214da08875e",
+        "summary": "tightbeam: re-pin to 78bc8462749e (0.4.1) — upload path/URL hardening per review",
+        "author": "Skeptical-Agency",
+        "at": 1794223945000
+      },
+      {
+        "sha": "52d9101fadca59c265465d4e05d62cc88d02af46",
+        "summary": "Add tightbeam plugin catalog entry (hackathon submission)",
+        "author": "Skeptical-Agency",
+        "at": 1794223945000
+      },
+      {
+        "sha": "45443e497641859cc2b9e093c67dfbc98c4d79a6",
+        "summary": "chore: map contributor email for noprijbi99-dotcom",
+        "author": "Teknium",
+        "at": 1794223909000
+      },
+      {
+        "sha": "f4ace5e33760bce7abf99630e8da2c40f6d6292d",
+        "summary": "chore(catalog): review disclosure for moment",
+        "author": "Teknium",
+        "at": 1794223909000
+      },
+      {
+        "sha": "d24eebee2d3486061a6f6dcce35e41202ce4dfc9",
+        "summary": "moment 0.1.4: re-pin to 1af58dd (per-call profile resolution)",
+        "author": "noprijbi99-dotcom",
+        "at": 1794223909000
+      },
+      {
+        "sha": "e29b8e805f20c8851968fce380d42e98781eb15b",
+        "summary": "moment 0.1.3: fail-silent hook hardening, re-pin",
+        "author": "noprijbi99-dotcom",
+        "at": 1794223909000
+      },
+      {
+        "sha": "f5ec06a819acff80dbe446f38fef3c0af6e64b85",
+        "summary": "Add moment to the plugin catalog",
+        "author": "noprijbi99-dotcom",
+        "at": 1794223909000
+      },
+      {
+        "sha": "f19074a9e79203b272e44aebfcc61cea01de860a",
+        "summary": "chore: map contributor email for Noshkoto",
+        "author": "Teknium",
+        "at": 1794223720000
+      },
+      {
+        "sha": "d78c589e3aad8ed381b1260ced6ea97087145ef3",
+        "summary": "chore: map contributor email for Noshkoto",
+        "author": "Teknium",
+        "at": 1794223720000
+      },
+      {
+        "sha": "1585d8c4e4fed73529d52f67def590b0ec6ee05b",
+        "summary": "feat(plugin-catalog): hermesmade 1.3.0 (untrusted installs sanitised, user approves share/add, server names validated, install counter dropped)",
+        "author": "Noshkoto",
+        "at": 1794223720000
+      },
+      {
+        "sha": "8da6cd93c9a30a3b506194bac1760f68cf5cbe5a",
+        "summary": "feat(plugin-catalog): hermesmade 1.2.6 (share/add refuse in cron runs; requires_hermes >=0.22.1)",
+        "author": "Noshkoto",
+        "at": 1794223720000
+      },
+      {
+        "sha": "ac527824a000cfd7a50692431eae8bcfa527c162",
+        "summary": "feat(plugin-catalog): hermesmade 1.2.5 (Add bot works before the backend restarts)",
+        "author": "HermesAgentTips",
+        "at": 1794223720000
+      },
+      {
+        "sha": "fa0a76510d8f70cb63b58e28ae05a9733b5716e3",
+        "summary": "feat(plugin-catalog): hermesmade 1.2.4 (Grok move works when the backend is on another machine)",
+        "author": "HermesAgentTips",
+        "at": 1794223720000
+      },
+      {
+        "sha": "a9d5f876cffec80bb0b202e902f3cc53f1794ae9",
+        "summary": "feat(plugin-catalog): hermesmade 1.2.3 (every button pass in the desktop page)",
+        "author": "HermesAgentTips",
+        "at": 1794223720000
+      },
+      {
+        "sha": "d0113055085f32000426d162de71334464851e1b",
+        "summary": "feat(plugin-catalog): hermesmade 1.2.2 (add bot into a previously deleted name)",
+        "author": "HermesAgentTips",
+        "at": 1794223720000
+      },
+      {
+        "sha": "e3154514298d767a18b79c4ad0a98e07fa99178e",
+        "summary": "feat(plugin-catalog): hermesmade 1.2.1 (scanner-clean)",
+        "author": "HermesAgentTips",
+        "at": 1794223720000
+      },
+      {
+        "sha": "dea14d79a85cdb989ff644ad4ee1142a69863c8f",
+        "summary": "feat(plugin-catalog): add hermesmade plugin",
+        "author": "HermesAgentTips",
+        "at": 1794223720000
+      },
+      {
+        "sha": "d6b7a46f1a66e9be2b26af9e05c254960de2a72a",
+        "summary": "chore: map contributor email for MikeGibbsOnyx",
+        "author": "Teknium",
+        "at": 1794223686000
+      },
+      {
+        "sha": "d2b039dfe297fbb6eea6da5c53ca2d8a0a96b7a6",
+        "summary": "fix(plugin-catalog): pin prove-it 0.1.2 (mode in plugin config)",
+        "author": "MikeGibbsOnyx",
+        "at": 1794223686000
+      },
+      {
+        "sha": "f993c6bd4652166f456e160ce5ae5a39d41394ad",
+        "summary": "fix(plugin-catalog): pin prove-it 0.1.1 (review feedback)",
+        "author": "MikeGibbsOnyx",
+        "at": 1794223686000
+      },
+      {
+        "sha": "ece1ae1ce536f700e4657d3b5e4604842cbe5233",
+        "summary": "feat(plugin-catalog): add prove-it",
+        "author": "MikeGibbsOnyx",
+        "at": 1794223686000
+      },
+      {
+        "sha": "07cc878490e727cf0477860e5cf7526bf933660d",
+        "summary": "test(ci): build the supply-chain fixture payloads from pieces",
+        "author": "alt-glitch",
+        "at": 1794223659000
+      },
+      {
+        "sha": "79c7409e16fafaa6b29a0161fbdfb5a07d214dd2",
+        "summary": "chore: map contributor email for explorelifehus-eng",
+        "author": "Teknium",
+        "at": 1794223650000
+      },
+      {
+        "sha": "e28df6a14a44382b987dfc0330abadedf8d81ca1",
+        "summary": "chore(catalog): review disclosure for factledger",
+        "author": "Teknium",
+        "at": 1794223650000
+      },
+      {
+        "sha": "92a9faf67df6e440b63498f69f8df31595457775",
+        "summary": "Re-pin factledger to 77843ab (catalog review fixes)",
+        "author": "explorelifehus-eng",
+        "at": 1794223650000
+      },
+      {
+        "sha": "c27d6d10f65a89fa690379f009a0512dabf14e30",
+        "summary": "catalog: declare the repo owner as maintainer (verifiable GitHub account)",
+        "author": "explorelifehus-eng",
+        "at": 1794223650000
+      },
+      {
+        "sha": "ad699bd2261a3b395c1825b46bc060599069d8df",
+        "summary": "Bump factledger to c386f74: self-contained plugin subdir (standalone module shipped)",
+        "author": "explorelifehus-eng",
+        "at": 1794223650000
+      },
+      {
+        "sha": "e5b0353c1b8aaa8dcdcb6942d586a119f9c99e0a",
+        "summary": "Add factledger to plugin catalog",
+        "author": "GiaVaSwNi",
+        "at": 1794223650000
+      },
+      {
+        "sha": "198a29ab1ff7c1bdd1539da097ef11c0be67e009",
+        "summary": "chore: map contributor email for SaltProphet",
+        "author": "teknium1",
+        "at": 1794223381000
+      },
+      {
+        "sha": "9581370927e0398076177b57ad945e060749beaa",
+        "summary": "feat(plugin-catalog): add hermes-sentinel",
+        "author": "SaltProphet",
+        "at": 1794223381000
+      },
+      {
+        "sha": "e116935a5870b08b0439494b72b1b4a3e3870be0",
+        "summary": "chore: map contributor email for ddaikodaiko",
+        "author": "Teknium",
+        "at": 1794223256000
+      },
+      {
+        "sha": "f4dcb08134f00e2e754de60bb2163e4a5d72c53c",
+        "summary": "chore(catalog): review disclosure for hermes-time-machine",
+        "author": "Teknium",
+        "at": 1794223256000
+      },
+      {
+        "sha": "5761e73c752deb892bcea4949dd848c0accdfe59",
+        "summary": "hermes-time-machine 0.2.1: pin 1ac9c78 (README demo link)",
+        "author": "Marcos Ramos",
+        "at": 1794223256000
+      },
+      {
+        "sha": "8154affd547baa66c81fb72a9d13388ba90a1269",
+        "summary": "hermes-time-machine 0.2.1: pin e257158",
+        "author": "Marcos Ramos",
+        "at": 1794223256000
+      },
+      {
+        "sha": "990a21f56ef2cbee0bfcdb1cfdf1a0ae526e8df6",
+        "summary": "hermes-time-machine 0.2.0: pin 4a1d501",
+        "author": "Marcos Ramos",
+        "at": 1794223256000
+      },
+      {
+        "sha": "3679086599f4c7a7763e8dffe352de7970178b03",
+        "summary": "Pin the catalog entry to the final commit",
+        "author": "MarcosRamos",
+        "at": 1794223256000
+      },
+      {
+        "sha": "984e29729b99d639dbf397e33b066b31e01edf1c",
+        "summary": "Pin the catalog entry to the final commit",
+        "author": "MarcosRamos",
+        "at": 1794223256000
+      },
+      {
+        "sha": "42abf3fdc2a62d18bfafa5125d5cf807b06a4686",
+        "summary": "Add hermes-time-machine to the plugin catalog",
+        "author": "MarcosRamos",
+        "at": 1794223256000
+      },
+      {
+        "sha": "f84aad44eb57258294cea492947f1c114ffa137d",
+        "summary": "chore: map contributor email for RegeneratusLabs",
+        "author": "Teknium",
+        "at": 1794223082000
+      },
+      {
+        "sha": "22e2c10b3c42d3d61fe963c342333610132cda1f",
+        "summary": "chore: map contributor email for RegeneratusLabs",
+        "author": "Teknium",
+        "at": 1794223082000
+      },
+      {
+        "sha": "c5257a013ac0f6d9fc7961f30fcab470d2110907",
+        "summary": "chore(catalog): review disclosure for lazy-plugin",
+        "author": "Teknium",
+        "at": 1794223082000
+      },
+      {
+        "sha": "fb5f8d82b40d0459cf40f385175fcc4925ad45cf",
+        "summary": "lazy-plugin 0.9.8 — re-pin: publish submits the PR in one click",
+        "author": "RegeneratusLabs",
+        "at": 1794223082000
+      },
+      {
+        "sha": "753239f0790964ba714dbd15f37c6887d2c32a65",
+        "summary": "lazy-plugin 0.9.7 — re-pin: no dispatch on build, https-only key travel, confined file tools",
+        "author": "Josh Thomson",
+        "at": 1794223082000
+      },
+      {
+        "sha": "0382babf0f055e8108b60e51f710ba8e5c428033",
+        "summary": "lazy-plugin 0.9.6 — re-pin, banner is the print",
+        "author": "RegeneratusLabs",
+        "at": 1794223082000
+      },
+      {
+        "sha": "9c7688b1276574e3e70c38e82cc52aeda4f04a1b",
+        "summary": "lazy-plugin 0.9.5 — re-pin, with the marketplace image",
+        "author": "RegeneratusLabs",
+        "at": 1794223082000
+      },
+      {
+        "sha": "02d2e61250a0f597bc77a65a732a74b86267d5a7",
+        "summary": "lazy-plugin 0.9.4 — re-pin to the released commit",
+        "author": "RegeneratusLabs",
+        "at": 1794223082000
+      },
+      {
+        "sha": "bd5c956f88831b8bb1245e0fea5b424819be9e4a",
+        "summary": "lazy-plugin 0.9.3 — re-pin to the released commit",
+        "author": "RegeneratusLabs",
+        "at": 1794223082000
+      },
+      {
+        "sha": "64e3faf62d3b9d22602e792856e3fedda0bed983",
+        "summary": "lazy-plugin 0.9.1 — re-pin to the released commit",
+        "author": "RegeneratusLabs",
+        "at": 1794223082000
+      },
+      {
+        "sha": "9b0e66fa25e703a83d3899d25f095738682b19ce",
+        "summary": "lazy-plugin 0.9.0 — pinned release, full disclosure",
+        "author": "RegeneratusLabs",
+        "at": 1794223082000
+      },
+      {
+        "sha": "f5bbd2e7abfaf281152b5529a2b80a6e463ae80f",
+        "summary": "Repin lazy-plugin to 74cbc00 (0.7.3)",
+        "author": "RegeneratusLabs",
+        "at": 1794223082000
+      },
+      {
+        "sha": "504964e7453ead99c339e39c37c4571fb9315cbc",
+        "summary": "Repin lazy-plugin to f29b238",
+        "author": "RegeneratusLabs",
+        "at": 1794223082000
+      },
+      {
+        "sha": "e8d3edc88b2107ad6a35bb3a5d2ca639987ec6ca",
+        "summary": "Repin lazy-plugin to 2efc4cb, disclose the full tree, lead with the page",
+        "author": "RegeneratusLabs",
+        "at": 1794223082000
+      },
+      {
+        "sha": "879aa2ac8d6be67a446ebf1551192fb921a7fc26",
+        "summary": "Add lazy-plugin to the plugin catalog",
+        "author": "RegeneratusLabs",
+        "at": 1794223082000
+      },
+      {
+        "sha": "19f1b27ab9ac99b7a20136298478fda086523d93",
+        "summary": "chore(catalog): review disclosure for hermes-standing",
+        "author": "Teknium",
+        "at": 1794223049000
+      },
+      {
+        "sha": "e8144bee67c10d0983007eaffe17f25b6c8fccdc",
+        "summary": "plugin-catalog: hermes-standing 0.1.2 (own-card reporting)",
+        "author": "P. K. Stewart",
+        "at": 1794223049000
+      },
+      {
+        "sha": "2a35007c1e63ac1235f9fb6abaafba969718bfd5",
+        "summary": "plugin-catalog: hermes-standing 0.1.1 (public kanban_comment route, get_hermes_home, L1 default)",
+        "author": "P. K. Stewart",
+        "at": 1794223049000
+      },
+      {
+        "sha": "e4146e9ded52d41f195d2488a50e070772541e04",
+        "summary": "plugin-catalog: add hermes-standing",
+        "author": "P. K. Stewart",
+        "at": 1794223049000
+      },
+      {
+        "sha": "1c0cef9c1aca6cae0f314c95787bbcb3435e441f",
+        "summary": "chore: map contributor email for cogitor",
+        "author": "Teknium",
+        "at": 1794222894000
+      },
+      {
+        "sha": "4ef03624b8fb080f198528fc93162bd5b07b5706",
+        "summary": "plugin-catalog: re-pin hostyourai to v0.4.2 (e86d5bf)",
+        "author": "Emil Varga",
+        "at": 1794222894000
+      },
+      {
+        "sha": "1f55cce07ba7c5b1c5a7721b0684ed675aaf7c91",
+        "summary": "catalog: bump hostyourai to v0.4.1",
+        "author": "Emil Varga",
+        "at": 1794222894000
+      },
+      {
+        "sha": "e04dfb2ca501a3ada4bb1c216f367dc0ec29649b",
+        "summary": "catalog: add hostyourai plugin",
+        "author": "cogitor",
+        "at": 1794222894000
+      },
+      {
+        "sha": "b8eacbb3512ee9e1036c7724d9421d724605686e",
+        "summary": "chore: map contributor email for TechFlipsi",
+        "author": "Teknium",
+        "at": 1794222860000
+      },
+      {
+        "sha": "f8fc074bc960fdc19468b5408d0b6c60d11d5664",
+        "summary": "chore(catalog): review disclosure for hermes-android",
+        "author": "Teknium",
+        "at": 1794222860000
+      },
+      {
+        "sha": "bf7b31447dc95ea4d0f00789d0e5f2e464442113",
+        "summary": "catalog: smooth duplicated Disclosure sentence",
+        "author": "TechFlipsi",
+        "at": 1794222860000
+      },
+      {
+        "sha": "498e27213d72843364b81ed6a06efd3cda8a2bf1",
+        "summary": "catalog: re-pin hermes-android to 5f185b2 (Teknium review fixes: secret route, approval gate, no IP lookups, EN strings, dep bounds)",
+        "author": "TechFlipsi",
+        "at": 1794222860000
+      },
+      {
+        "sha": "5804a36bf56d60cab07aee1fc2f0747a62f0dbcb",
+        "summary": "catalog: add hermes-android (FlipsiBridge community plugin)",
+        "author": "TechFlipsi",
+        "at": 1794222860000
+      },
+      {
+        "sha": "42288e127bc0bd73cb6030a8da1b9ad0119d7cb9",
+        "summary": "ci(guards): repository guard steps run scripts under scripts/ci",
+        "author": "alt-glitch",
+        "at": 1794222767000
+      },
+      {
+        "sha": "bec4baa051002e559b2170c1c5834deebc53f789",
+        "summary": "ci(catalog): plugin-catalog gate steps call scripts instead of inline bash",
+        "author": "alt-glitch",
+        "at": 1794222767000
+      },
+      {
+        "sha": "f5ef9cef0503518c46cb3e933ae944f01a41a341",
+        "summary": "ci(skills-index): probe and watchdog steps run scripts under scripts/ci",
+        "author": "alt-glitch",
+        "at": 1794222767000
+      },
+      {
+        "sha": "e9b858799366f5ec386f600419c93d67d701ba32",
+        "summary": "chore: map contributor email for opeblow",
+        "author": "Teknium",
+        "at": 1794222712000
+      },
+      {
+        "sha": "3cdfbc743318694f5d8d12afd6c40e6ccd59ab5b",
+        "summary": "plugin-catalog: re-pin kata to cc59b08f",
+        "author": "opeblow",
+        "at": 1794222712000
+      },
+      {
+        "sha": "30a334412505b7ef76bd446bca7383cf67c6eaec",
+        "summary": "plugin-catalog: add kata (Hermes Agent Plugin Hackathon entry)",
+        "author": "opeblow",
+        "at": 1794222712000
+      },
+      {
+        "sha": "09afde712c8b94ba915b5244b0b1a494b9537e46",
+        "summary": "chore(catalog): review disclosure for tone-forge",
+        "author": "Teknium",
+        "at": 1794222690000
+      },
+      {
+        "sha": "f37e4279f10267a21baf6117acdc61261fe3df46",
+        "summary": "Re-pin to 620547f (url guard fix), version 1.1.2",
+        "author": "Efe",
+        "at": 1794222690000
+      },
+      {
+        "sha": "4e26fc8ecf583c5fc468eefcf40de2df15baf037",
+        "summary": "Pin catalog entry to 52fac43",
+        "author": "Efe",
+        "at": 1794222690000
+      },
+      {
+        "sha": "35fc7afda31dd15a13f3edb55054229d137e4bde",
+        "summary": "Bump catalog entry to 1.1.1",
+        "author": "Efe",
+        "at": 1794222690000
+      },
+      {
+        "sha": "4a12134862087e63c2c6201eba095d9532a24ff8",
+        "summary": "Add tone-forge to the plugin catalog",
+        "author": "Efe",
+        "at": 1794222690000
+      },
+      {
+        "sha": "4103b3dfdfb1f94f74dbdf096a5bccec9e241e45",
+        "summary": "chore: map contributor email for cms-be",
+        "author": "Teknium",
+        "at": 1794222542000
+      },
+      {
+        "sha": "14c9beb0a5807060a23a5b6543e9c01c08fd012d",
+        "summary": "feat(plugin-catalog): add thefaceanalysis",
+        "author": "The Face Analysis",
+        "at": 1794222542000
+      },
+      {
+        "sha": "f1a84feebd8bbf3dd86cd3cc4560b6acf11189f0",
+        "summary": "chore: map contributor email for DistroBrad",
+        "author": "Teknium",
+        "at": 1794222509000
+      },
+      {
+        "sha": "0c895a6ed21b4cb660cf3b2172af0b8f07cb49a5",
+        "summary": "chore(catalog): review disclosure for distro-reader",
+        "author": "Teknium",
+        "at": 1794222509000
+      },
+      {
+        "sha": "44e688bc8a8e876d5586d66b3512c15b962ccf20",
+        "summary": "plugin-catalog: pin Distro Reader v1.1.0",
+        "author": "SaucySauce1",
+        "at": 1794222509000
+      },
+      {
+        "sha": "61252886f4dc4f87f2792cda17802f767ca8eca6",
+        "summary": "plugin-catalog: add Distro Reader",
+        "author": "SaucySauce1",
+        "at": 1794222509000
+      },
+      {
+        "sha": "4c7f81bc779c4c3e31652922681493504a39e56c",
+        "summary": "chore: map contributor email for GenesisEngine-Triolith",
+        "author": "Teknium",
+        "at": 1794222476000
+      },
+      {
+        "sha": "9fddad52f622403d8ef6e9b26f786fc8c484e2f6",
+        "summary": "plugin-catalog: re-pin raise to 0926ac3 (address review)",
+        "author": "Genesis Engine",
+        "at": 1794222476000
+      },
+      {
+        "sha": "9f8bb6fd98a8a53e0e36f1ba6a3083912a6fdbe1",
+        "summary": "plugin-catalog: add raise (fundraising desk, draft-only)",
+        "author": "Genesis Engine",
+        "at": 1794222476000
+      },
+      {
+        "sha": "8b817b40aafe411bc4f2f628eb143b86be8cc788",
+        "summary": "chore(catalog): review disclosure for hermes-phone",
+        "author": "Teknium",
+        "at": 1794222442000
+      },
+      {
+        "sha": "13f14826a0d7255cb822024cae2238fb5b7cd484",
+        "summary": "feat(plugin-catalog): bump hermes-phone to 0ef8834 (review fixes)",
+        "author": "winchxyz",
+        "at": 1794222442000
+      },
+      {
+        "sha": "9c60243a14577884db386104adc7ca3cd60cc9c4",
+        "summary": "feat(plugin-catalog): bump hermes-phone to ff47afb",
+        "author": "winchxyz",
+        "at": 1794222442000
+      },
+      {
+        "sha": "46afbe6a4b0a62f23f089d4a8814fe7485fc14a0",
+        "summary": "feat(plugin-catalog): bump hermes-phone to 5c35048",
+        "author": "winchxyz",
+        "at": 1794222442000
+      },
+      {
+        "sha": "7f722fabdf852458fcb07c029d687bda2ebdef04",
+        "summary": "feat(plugin-catalog): add hermes-phone",
+        "author": "winchxyz",
+        "at": 1794222442000
+      },
+      {
+        "sha": "5de135053fe2c39e48ee3d498a19d0846cc81836",
+        "summary": "chore(plugin-catalog): bump chutes-provider to v0.1.7",
+        "author": "thestreamcode",
+        "at": 1794222423000
+      },
+      {
+        "sha": "c3918bc8915a509bdb8e15b7a12238c818c8349b",
+        "summary": "feat(plugin-catalog): add stave",
+        "author": "Adolanium",
+        "at": 1794222400000
+      },
+      {
+        "sha": "898da4209549e9c7dd968cbf8e1c4aef2c4b6f11",
+        "summary": "feat(plugin-catalog): add hornlib plugin",
+        "author": "Abigail Davised",
+        "at": 1794222382000
+      },
+      {
+        "sha": "79539186af3fcf11b11613e68ace00197e7fb0c0",
+        "summary": "chore(plugin-catalog): bump obol to 0.1.1",
+        "author": "UEddy",
+        "at": 1794222362000
+      },
+      {
+        "sha": "bcc6671dd24e2ede759bc7ccfcda965aacaf05a2",
+        "summary": "fix(plugin-catalog): pin postkitty to 490d8f9 with bug fixes",
+        "author": "Mert Kaya",
+        "at": 1794222340000
+      },
+      {
+        "sha": "ab9ffdf411a702a12f8454a7f44e62ea596d0a30",
+        "summary": "feat(plugin-catalog): pin postkitty to 0f7a9fb with the speaker layout",
+        "author": "Mert Kaya",
+        "at": 1794222340000
+      },
+      {
+        "sha": "7e627680da6c2de192230365e51728b8f03d4d38",
+        "summary": "feat(plugin-catalog): pin postkitty to 9464ff3 and describe the text features",
+        "author": "Mert Kaya",
+        "at": 1794222340000
+      },
+      {
+        "sha": "cb69360ae94b5f0ac7b22f413346948fff964671",
+        "summary": "feat(plugin-catalog): pin postkitty to 21271c7",
+        "author": "Mert Kaya",
+        "at": 1794222340000
+      },
+      {
+        "sha": "e3a1071d9e5e0a0a3a1cb29bcb8d65f9528511ad",
+        "summary": "feat(plugin-catalog): pin postkitty to c95f93c",
+        "author": "Mert Kaya",
+        "at": 1794222340000
+      },
+      {
+        "sha": "e12ecb5d17e6622dc0b56f77ef44c40993f3cf06",
+        "summary": "feat(plugin-catalog): pin postkitty to 83d40dd",
+        "author": "Mert Kaya",
+        "at": 1794222340000
+      },
+      {
+        "sha": "4704b99866bc51821b344a9f7a193c3b65e6d366",
+        "summary": "feat(plugin-catalog): pin postkitty to 84a2dee",
+        "author": "Mert Kaya",
+        "at": 1794222340000
+      },
+      {
+        "sha": "063c55bc210ac5794436fa1e7afc0bad6564541d",
+        "summary": "feat(plugin-catalog): pin postkitty to 465746a",
+        "author": "Mert Kaya",
+        "at": 1794222340000
+      }
+    ],
+    "currentSha": "8a33891bdd58c3e0795ebfb277bcdde1003e91ea",
+    "currentBranch": "main",
+    "dirty": false,
+    "branch": "main",
+    "fetchedAt": 1794257084096,
+    "targetSha": "a5664060c17d85c0cea322d1eaed6bae28f65097",
+    "updateAvailable": true
+  }
+}

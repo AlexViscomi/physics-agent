@@ -1,0 +1,1421 @@
+Journal of Infrared, Millimeter, and Terahertz Waves (2025) 46:34
+https://doi.org/10.1007/s10762-025-01052-w
+REVIEW
+
+A Tutorial on THz Pulse Analysis: Accurate Retrieval of Pulse
+Arrival Times, Spectral Energy Density and Absolute
+Spectral Phase
+James Lloyd-Hughes1 · Nishtha Chopra1 · Justas Deveikis1 · Raj Pandya2 ·
+Jack Woolley3
+Received: 25 October 2024 / Accepted: 4 May 2025 / Published online: 16 May 2025
+© The Author(s) 2025
+
+Abstract
+Electro-optic sampling allows the electric field of THz, mid-infrared and visible light
+pulses to be measured directly as a function of time, with data analysis often performed
+in the frequency domain after fast Fourier transform. Here, we review aspects of
+Fourier theory relevant to the frequency-domain analysis of light pulses recorded in
+the time domain. We describe a “best practise” approach to using the discrete Fourier
+transform that ensures consistency with analytical results from the continuous Fourier
+transform. We summarise a phenomenological time-domain model of THz pulses,
+based on carrier and envelope waves, and show that it can reproduce a wide variety of
+experimental single- to multi-cycle THz pulses, with exemplary data from lab-based
+sources (photoconductive antennae, optical rectification, spintronic emitters) and a
+THz free-electron laser. A quantitative comparison of the spectral energy density of
+these distinct sources is enabled by the amplitude-accurate discrete Fourier transform.
+We describe a method that ensures the accurate calculation of the absolute spectral
+phase (valid for arbitrary sampling windows in the time domain) and summarise how
+the carrier-envelope phase, pulse arrival time, and chirp can be obtained from the
+phase. Our aim with this overview of THz pulse analysis is to highlight algorithms
+and concepts that are useful to newcomers to time-domain spectroscopy and experts,
+alike.
+Keywords Terahertz · Pulse · Fourier transform
+
+B James Lloyd-Hughes
+
+j.lloyd-hughes@warwick.ac.uk
+
+1
+
+Department of Physics, University of Warwick, Coventry, UK
+
+2
+
+Department of Chemistry, University of Warwick, Coventry, UK
+
+3
+
+Warwick Centre for Ultrafast Spectroscopy, University of Warwick, Coventry, UK
+
+123
+
+34
+
+Page 2 of 24
+
+Journal of Infrared, Millimeter, and Terahertz Waves (2025) 46:34
+
+1 Introduction
+In time-domain ultrafast spectroscopy the electric field of a pulse of electromagnetic
+radiation, E(t), is sampled experimentally as a function of time, and then Fourier
+iφ(ω) at angular fre
+
+transformed to obtain the complex spectra E(ω)
+= | E(ω)|e
+
+quency ω. The amplitude spectrum, | E(ω)|, represents the frequency content, while
+
+the phase φ(ω) = ∠ E(ω)
+marks the arrival time of each frequency component relative to zero time, where ∠ denotes calculating the angle of the complex number. The
+well-established technique of terahertz time-domain spectroscopy (THz-TDS) makes
+full use of electro-optic sampling or photoconductive detection to record E(t) after
+interacting with a sample, where knowledge of the amplitude and phase gives the
+complex refractive index (complex dielectric function) of the material of interest [1].
+While demonstrated first for THz pulses, time-domain spectroscopy has been widely
+utilised in the mid-infrared [2] and recently even in the visible (or “petahertz”) range
+[3, 4].
+Although often only the amplitude spectrum is reported, the spectral phase, φ(ω),
+contains a wealth of information about an electromagnetic pulse, including the pulse’s
+arrival time (from the group delay) and the carrier-envelope phase of the pulse, which
+creates a frequency-independent offset to the spectral phase [5]. Further, the phase
+provides information about dispersive processes that occur during pulse generation,
+propagation, or detection. Propagation through a conductive or absorptive material can
+alter the spectral phase of a pulse, via its frequency-dependent refractive index [1].
+Changes can even occur during propagation in free space: broadband electromagnetic
+pulses change spectral phase as a result of the geometric aberrations of the optical
+system, which alter the path length [6]; the Gouy effect causes the carrier-envelope
+phase to evolve as a beam propagates through a focus [7]. Schemes that modify the
+carrier-envelope phase of a THz pulse have been reported [5, 8], and are particularly
+important when using intense THz electric fields to drive non-linear processes, such
+as in THz scanning tunneling microscopy [8, 9].
+In the vast majority of spectroscopy studies, rather than analysing complex spectra
+
+1 (ω) and
+E(ω),
+analysis is instead performed on ratios of two different spectra, E
+
+E 2 (ω). Such ratios are assumed to cancel (to a first approximation) any changes in the
+spectral phase as a result of propagation in the spectrometer or the detection process.
+1
+(ω) = E
+2 / E
+For example, in transmission spectroscopy the complex transmission T
+
+
+for sample spectrum E 2 and reference spectrum E 1 is analysed, including calculating
+2 , φ(ω) = φ2 − φ1 . This relative phase
+1 and E
+the phase difference between E
+provides information about differences in the optical path length as a result of the
+introduction of a sample into the THz beam [1]. However, the absolute phases φ1 (ω)
+and φ2 (ω) are rarely reported.
+Challenges associated with the accurate retrieval of the relative phase φ(ω) in
+THz-TDS have been discussed previously. In the context of transmission THz-TDS,
+Jepsen discussed difficulties in unwrapping the relative phase of sample and reference
+spectra and provided an algorithm that made relative phase retrieval more robust
+by subtracting a linear phase term from sample and reference spectra [10]. In the
+reflection geometry, the extra path length that arises when samples are not placed at
+exactly the same location along the beam direction leads to a phase “error”, which can
+
+123
+
+Journal of Infrared, Millimeter, and Terahertz Waves (2025) 46:34
+
+Page 3 of 24
+
+34
+
+be corrected either experimentally by accurately positioning the reference mirror, or
+computationally [11]. While these works identified how to improve the analysis of the
+relative phase, they did not provide a way to reliably recover and utilise the absolute
+phase of the electromagnetic pulse.
+In this tutorial we explore the absolute phase of electromagnetic pulses, using
+exemplary time-domain waveforms and complex spectra from THz-TDS. We show
+that care must be taken to accurately calculate the absolute phase spectrum when
+using the discrete Fourier transform from popular numerical libraries. Herein, absolute
+phase refers to the phase calculated with respect to the centre of the electromagnetic
+pulse, and which is independent of the experimental parameters (e.g. the start of the
+sampling window, or the number of points). We provide a definition of the discrete
+Fourier transform (DFT) that correctly determines the amplitude and absolute phase
+spectra and verify it by comparison with analytical results from continuous Fourier
+transform (CFT) theory. We then construct a simple mathematical picture of freespace electromagnetic pulses in the time domain that allows single- or multi-cycle
+waveforms to be fit to experimental data, either in the time domain or the frequency
+domain, for arbitrary carrier-envelope phases and pulse arrival times. Our accurate
+Fourier theory approach further allows us to:
+– Determine a unique arrival time for a pulse. For a few- or single-cycle pulse, as
+common in THz-TDS, this can be at the central zero of the electric field, rather
+than the peak electric field;
+– Compare the spectral energy density of disparate pulsed THz sources (a freeelectron laser and laser-based sources: a spintronic emitter, optical rectification, a
+photoconductive antenna);
+– Examine the absolute phase of experimental waveforms: for example, finding the
+carrier-envelope phase, or the chirp created during electro-optic sampling;
+– Identify that the exponential dependence of amplitude spectra in broadband THz
+pulses is linked to sech-like pulse envelopes.
+The article is structured as follows. Section 2 provides a robust and accurate DFT
+routine that produces the same amplitude and phase spectra for simple waveforms
+as found analytically from the continuous Fourier transform. Care is taken to try to
+provide a “best practice” approach to using the DFT that avoids pitfalls in recovering
+the absolute phase when applied to typical waveforms, which have asymmetric sampling windows in the time domain. Section 3 then describes the application of Fourier
+theory to construct a model of electromagnetic pulses, including a discussion of the
+carrier-envelope phase and the pulse arrival time (group delay), valid for narrowband
+(multi-cycle) or broadband (single-cycle) pulses. The analysis of experimental data
+from THz-TDS in Sect. 4 illustrates how these Fourier theory results can be used in
+practise. To avoid impeding the flow of the main text appendices provide useful results
+from Fourier theory, a Python implementation of the DFT, and a description of how to
+deconvolve the electro-optic response function. The numerical routines we developed
+here are available online [12].
+
+123
+
+34
+
+Page 4 of 24
+
+Journal of Infrared, Millimeter, and Terahertz Waves (2025) 46:34
+
+2 Ensuring Amplitude- and Phase-Accuracy with the DFT
+To begin our tutorial on the use of Fourier theory to analyse time-domain data of light
+pulses, we first discuss and define the expressions used to obtain the CFT and the DFT.
+The CFT can be used to calculate
+the spectrum of a real, continuous function E(t),
+∞
+
+and is defined as E(ω)
+= −∞ E(t)eiωt dt, following the sign convention adopted
+in physics and optics. In experiments, however, E(t) has to be sampled discretely,
+yielding a sequence E m (tm ), where m = 0, 1, 2, ...n − 1 for n sampling points, and
+the mth sample is at time tm = mδt. The width of the whole time window is T = nδt.
+As E m is a discrete series, the discrete Fourier
+ transform (DFT) has to be used to
+k (ωk ) = n−1 E m (tm )eiωk tm , where the complex
+obtain the spectrum, defined by E
+m=0
+k is sampled at each angular frequency ωk = 2π k/(nδt) for
+spectral component E
+k = 0, 1, 2...n − 1. Note that if the experimental samples are not evenly spaced in
+time, then the data must first be interpolated onto a time axis with uniform spacing.
+For functions E(t) where the CFT can be found analytically, the DFT calculated
+by computer should agree with the analytical CFT result. We now use this reasoning
+to provide a phase- and amplitude-accurate DFT.
+2.1 Derivation
+By comparing the definitions of the CFT and the DFT, we can see that in order for
+ = ωk )|, and hence the DFT
+k | ≃ | E(ω
+their amplitude spectra to match we require | E
+definition, as stated above, is missing the term δt. We therefore define the DFT as
+k = δt
+E
+
+n−1
+
+
+E m eiωk tm
+
+(1)
+
+m=0
+
+in order to be consistent with the CFT. Parseval’s theorem (Appendix 1, Eq. 15) can
+also be employed to check that the frequency-domain amplitude is correctly scaled, by
+ensuring that the time-domain and frequency-domain integrals match. While ensuring
+correct amplitude scaling for the DFT is well known, we highlight its importance
+for the THz community in Sect. 4 by comparing the amplitude spectra and spectral
+energy density of disparate THz sources: photoconductive antennas driven by laser
+oscillators, a spintronic emitter or optical rectification in LiNbO3 excited by pulses
+from an amplified laser, and multi-cycle THz pulses produced by a THz free-electron
+laser.
+Although the mathematical form of the DFT and CFT now look similar, there is
+an additional subtlety hidden in requiring that the phase returned by the DFT should
+ = ωk ). This requirement is not ensured
+k = ∠ E(ω
+match that of the CFT, or ∠ E
+by Eq. 1, which is “blind” to the absolute time t. The DFT as stated above (and in
+standard numerical libraries [13]) considers the time tm = mδt relative to the first
+k using Eq. 1 is
+time point sampled in the series, at m = 0. Hence, the phase φk = ∠ E
+determined relative to that of the first time point in the series, rather than reporting the
+absolute phase φ(ω = ωk ) relative to the pulse’s centre. In experiments measuring a
+pulse, this definition is therefore unsatisfactory, as the relative phase φk returned from
+
+123
+
+Journal of Infrared, Millimeter, and Terahertz Waves (2025) 46:34
+
+Page 5 of 24
+
+34
+
+the standard DFT varies with the length of the sampling window before the pulse. To
+determine the absolute phase relative to the pulse centre, we define the DFT as:
+
+E(ωk ) = δt
+
+n−1
+
+m=0
+
+E m eiωk (tm −T0 ) = δt · e−iωk T0
+
+n−1
+
+
+E m eiωk tm
+
+(2)
+
+m=0
+
+where the term e−iωk T0 accounts for the finite arrival time of the pulse at element
+m 0 and time T0 = m 0 δt after the first time point, and the factor δt gives the correct
+spectral amplitude. Note that throughout we adopt 
+E(ωk ) to refer to the phase- and
+k to denote the DFT of Eq. 1, which has the
+amplitude-correct DFT of Eq. 2, and use E
+correct amplitude but an inaccurate phase.
+A derivation of the phase-corrected DFT equation is provided in Appendix 2, while
+an example of its numerical implementation is provided in the Python code presented
+in Appendix 3. Here, we establish its validity by comparing the discrete spectrum with
+the result from the analytical CFT for the case of a Gaussian input pulse, centred at zero
+2
+2
+time and with the form g(t) = Ae−t /2σ , as pictured in Fig. 1a for A = 1 and σ =
+200 fs. The amplitude and phase of g
+(ω) from the CFT are shown in Fig.
+ ∞ 1b and c [solid
+blue lines]. Since g(t) is a real, even function, the CFT g
+(ω) = −∞ g(t)eiωt dt =
+√
+2 2
+2π σ 2 e−ω σ /2 is purely real, and therefore has zero argument, i.e. zero phase. While
+the amplitude-corrected DFT (Eq. 1) applied to the same, discretely sampled Gaussian
+function gm yields the correct amplitude spectrum (points in panel b) it returns the
+wrong phase (orange points in panel c). Rather than zero, the phase is a straight line,
+and phase jumps of −2π occur every time the phase increases above π (these can be
+straightforwardly unwrapped if needed). In contrast, Eq. 2 returns the same amplitude
+(orange points in (b)) and also phase (red points in (c)) as the CFT, demonstrating that
+the definition of the DFT in Eq. 2 accurately reproduces the correct absolute phase in
+this case.
+Note that the (inaccurate) linear phase returned from the standard DFT expression
+(Eq. 1) should not be mis-interpreted as arising from anything physical: for example
+
+Fig. 1 a A Gaussian time-domain pulse (solid line), with σ = 200 fs, sampled with 501 points from t = −1
+to 9 ps, and centred at zero time, at T0 = 1 ps after the first point in the discrete time series. Points show the
+inverse DFT calculated from the spectra using Eq. 4. b The amplitude spectra of a calculated from the CFT
+(solid line) and DFT from Eq. 1 and Eq. 2 (points). c The phase spectra from the CFT (blue line, at zero
+phase), the uncorrected DFT (Eq. 1, orange), and phase-corrected DFT (Eq. 2, red points). The uncorrected
+DFT has a linear slope with gradient 2π T0 , whereas the phase-corrected DFT reproduces the zero phase
+expected analytically
+
+123
+
+34
+
+Page 6 of 24
+
+Journal of Infrared, Millimeter, and Terahertz Waves (2025) 46:34
+
+in THz-TDS one’s physical intuition might be tempted to link this linear phase to
+light propagation by a distance L, since the phase of the electric field, in that case, is
+φ(ω) = ωL/c. Rather, the linear phase returned by Eq. 1 is a result of the pulse peaking
+at time T0 = m 0 δt from the first element (T0 = 1 ps in this case). Since changing the
+sampling window to start earlier or later in time alters the phase calculated from Eq. 1,
+it does not reproduce the expected zero phase of the CFT, nor does the linear phase
+
+represent anything physical. There should be no difference in E(ω)
+for data sampled
+with different time windows; however, the phase using Eq. 1 changes if m 0 or δt
+changes. Further, having a large linear phase can lead to significant phase unwrapping
+problems when the gradient is particularly high, such that phase jumps of 2π can occur
+within one step in frequency, as described in detail in Ref. [10].
+2.2 Inverse Transform
+Similar considerations allow us to recommend a corrected inverse DFT that can convert
+a complex, frequency-domain signal into the time domain. The inverse CFT is:
+ ∞
+1
+
+E(t) =
+(3)
+E(ω)e−iωt dω,
+2π −∞
+and the amplitude- and phase-corrected inverse DFT has the form
+1   −iωk tm
+Ek e
+nδt
+n−1
+
+E m (tm ) =
+
+(4)
+
+k=0
+
+k = 
+E(ωk )eiωk T0 . The scaling factor 1/(nδt) ensures the correct amplitude
+where E
+and can be derived by considering that δω = ωk+1 − ωk = 2π/(nδt). The validity
+of the phase-corrected inverse DFT is demonstrated in Fig. 1a, where the points show
+E m obtained from Eq. 4 applied to the complex spectrum of the Gaussian.
+2.3 Robustness of Phase Retrieval
+Because the DFT assumes that zero time corresponds to the first data point (m = 0),
+it is common practise to re-order the input array to ensure an accurate representation
+of the phase, as an alternative to Eq. 2. This is typically done via a routine such
+as ifftshift in Python/NumPy or MATLAB, denoted here as S −1 (E m ), which
+moves the right-hand half of the array E m to before the left-hand side. For example,
+S −1 ([−2, −1, 0, 1, 2]) = [0, 1, 2, −2, −1]. After this shift, the first element of the
+array corresponds to the temporal centre of the pulse, aligning it correctly for the DFT
+if the pulse is centred at the mid-point of the array.
+The typical procedure is illustrated in Fig. 2 for a single-cycle THz pulse (Eq. 5,
+τ = 100 fs) sampled from −2 to 2 ps with 200 points (blue curve), and the same pulse
+sampled from −1.5 to 2.5 ps (orange, offset vertically for clarity). If the numerical
+procedure is robust and accurate, the expectation is that the phase retrieved should
+be the same, as the pulses are identical. In Fig. 2b, both time series are shown as a
+function of index m, while in panel c the arrays have been reordered by ifftshift.
+
+123
+
+Journal of Infrared, Millimeter, and Terahertz Waves (2025) 46:34
+
+Page 7 of 24
+
+34
+
+Fig. 2 a Single-cycle THz pulse (Eq. 5 with A = 1, te = tCEP = 0, τ =100 fs) sampled from −2 to 2 ps
+with N = 200 points (blue), and the same pulse sampled from −1.5 to 2.5 ps (orange, offset vertically for
+a,b
+clarity). b Time series E m
+for the data in a, as a function of index m. c Time series after applying the
+a for N = 200 (blue crosses), N = 201 (black dashed
+ifftshift algorithm. d Phase of DFT of time-shifted E m
+b (orange points, N = 200). The symmetric time window deviates from the expected ±π/2 by
+line) and E m
+a small linear term. The asymmetric time window has a larger linear slope as the ifftshift algorithm did not
+put the pulse centre at index m = 0. e Phase retrieved using Eq. 2 acting on the unshifted data in panel b,
+illustrating accurate phase retrieval
+
+The DFT of the shifted data set has a phase shown in Fig. 2d: while the phase is close to
+±π/2 for the case E a (t) with a symmetric time window (−2 to 2 ps), it clearly differs
+from the ideal values (dashed black lines, from N = 201) as a result of the small
+asymmetry in the numerical sampling window arising from the choice of an even
+number of elements. For the asymmetric time window E b (t) the phase has a large
+linear gradient, as the pulse centre is not mapped to the first element by ifftshift.
+Hence, both an odd number of points and a symmetric time window are required for
+the “shift” approach to achieve accurate phase retrieval.
+In real experiments, however, a waveform is rarely at the centre of the data series.
+This could be because the experimentalist does not know exactly where the centre
+of the pulse is (for example if it has arbitrary carrier-envelope phase, as described in
+Sect. 3.3), or because a “causal” time window has been adopted, where meaningful data
+about a sample is only obtained for times during and after the THz pulse. Fortunately,
+the phase retrieval from Eq. 2 is more reliable: an accurate phase is returned for even
+or odd N , and for symmetric or asymmetric time windows, as illustrated in Fig. 2e.
+The key requirement is knowledge of the pulse’s arrival time, T0 , which we provide
+methods for determining in the next Section, along with a Fourier treatment of the
+properties of THz pulses.
+
+3 A Simple Model of a THz Pulse
+In this section, we establish simple expressions for the time- and frequency-domain
+waveforms of single- and few-cycle electromagnetic pulses. This provides a straightforward parameterisation of a THz pulse that can model single- or multi-cycle THz
+
+123
+
+34
+
+Page 8 of 24
+
+Journal of Infrared, Millimeter, and Terahertz Waves (2025) 46:34
+
+pulses. The electromagnetic pulses from common laser-based THz sources, such as
+photoconductive switches [14, 15], optical rectification [16, 17], and spintronic emitters [18] are often close to single-cycle in shape. Multi-cycle THz pulses can be
+obtained from optical rectification [19], photoconductive antenna arrays [20, 21],
+quantum cascade lasers [22], or free-electron lasers [23, 24]. The frequency-domain
+analytical results were verified by comparison to the phase-accurate DFT of the timedomain model. By first discussing the analytical model in this section, with insights
+from our amplitude- and phase-correct Fourier theory, we provide a pedagological
+treatment of the expected changes in amplitude and phase spectra for typical pulsed
+THz sources on changing the properties of a THz pulse (e.g. carrier-envelope phase,
+group delay, group envelope), before providing a comparison with an experiment in
+Sect. 4.
+3.1 Carrier-Envelope Model
+To provide a phenomenological time-domain model of a few-cycle THz pulse we
+consider the electric field to be the product of a carrier wave, described by the function
+f c (t), and an envelope function f e (t), i.e. E(t) = f c (t) f e (t). Note that the following
+is not an attempt to model the pulse shape of THz radiation based on the physics
+of the generation mechanism in the source, nor does it consider the impact of the
+propagation of THz radiation through a material or an optical system. Rather, the goal
+in this section is to derive a simple, phenomenological picture of THz pulses in the
+time domain and, via the corrected discrete Fourier transform or analytical CFT, in
+the frequency domain.
+For the carrier wave we assumed f c (t) = − sin(ωc (t −te )−φ0 ), where the envelope
+function and carrier wave are both centred at time te when the carrier-envelope phase,
+φ0 = ωc (tc − te ), is zero. We consider two possibilities for the envelope function: a
+2
+2
+Gaussian envelope, f e (t) = Ae−(t−te ) /2σ , or a sech envelope, f e (t) = Asech((t −
+te )/τ ). This yields, for the sech case:
+E(t) = −Asech((t − te )/τ ) sin(ωc (t − te ) − φ0 ).
+
+(5)
+
+As discussed in Ref. [25], the carrier-envelope model does not produce realistic
+electric field pulses for short pulse envelopes (τ ≤ 2π/ωc ) if the carrier-envelope
+phase is such that the carrier wave becomes close to a cosine (e.g. when φ0 = π/2). In
+this case, the spectral amplitude is non-zero at zero frequency, which is not physical
+for electromagnetic pulses in the far-field (where the electric field depends on a time
+derivative, hence has no dc component) [25]. Here, the choice of a sine carrier wave
+allows pulses that are close to single-cycle to be modelled when the carrier-envelope
+phase offset φ0 is close to zero or π , as the spectral amplitude drops to zero at zero
+frequency. This approach is valid when tc = te , i.e. zero carrier-envelope phase, which
+we consider in this section, while a version of the model valid for all CEPs is presented
+in Sect. 3.3.
+In Fig. 3a, THz pulses E(t) are shown with A = 1Vm−1 for the two envelope
+functions, with τ = σ = 100 fs and te = tc = tCEP = 0. The THz pulse with the
+sech envelope (solid blue line) has broader wings in time than the THz pulse with
+
+123
+
+Journal of Infrared, Millimeter, and Terahertz Waves (2025) 46:34
+
+Page 9 of 24
+
+34
+
+Fig. 3 THz pulses calculated for sech (blue lines) or Gaussian (orange lines) pulse envelopes. a Indicates the
+time-domain waveforms (solid lines) for a sech envelope (blue dashed line) or Gaussian envelope (orange
+dashed line). A 1 THz carrier frequency was assumed, with zero carrier and envelope offset times, and
+τ = σ = 100 fs. b Amplitude spectra from the DFT of the THz pulses in a, along with the analytical result
+for the CFT of a sech pulse (dashed line). c Phase spectra of data in a from DFT and CFT
+
+the Gaussian envelope (solid orange line). This is a result of the exponential timedependence at large times of the sech pulse envelope (blue, dashed), which drops
+slower than a Gaussian envelope (orange, dashed). In the frequency domain, the DFT
+of the THz pulses with sech and Gaussian envelopes are reported in Fig. 3b and c,
+as calculated using Eq. 2. The DFT of the sech pulse exhibits an amplitude spectrum
+(panel b, blue line) that decreases exponentially at high frequencies. In contrast, |E(ω)|
+for the Gaussian envelope has a Gaussian spectral shape and hence decreases more
+rapidly at high frequencies than the sech pulse. Thus, despite the apparently longer
+time-domain envelope for the sech envelope, at higher frequencies (above 5 THz for
+this particular case) sech pulses have larger spectral amplitude than Gaussian pulses.
+The CFT of the model THz pulse E(t) = f c (t) f e (t), valid for zero carrier-envelope
+phase (φ0 = 0), can be derived analytically using the standard Fourier theory expressions provided in Appendix 1. For example, for a sech pulse envelope with te = tc = 0,
+using Eqs. 13 and 18 yields:
+πτ
+πτ
+πτ 
+
+sech
+E(ω)
+= iA
+(ω + ωc ) − sech
+(ω − ωc )
+2
+2
+2
+
+(6)
+
+where the THz pulse has a purely imaginary spectrum as a result of the time domain
+being an odd function. The CFT result, shown by the dashed lines in Fig. 3b and c,
+is in excellent agreement with the DFT calculation from Eq. 2. The phase (Fig. 3c)
+is ±π/2, as the spectrum in Eq. 6 is purely imaginary (e±iπ/2 = ±i). Further, the
+phase undergoes a π change across zero frequency as a result of the two δ-functions
+in Eq. 11 having opposite sign.
+3.2 Influence of Pulse Duration: Spectral Slope
+To demonstrate the impact of the envelope pulse’s duration on the time- and frequencydomain, we report in Fig. 4 results calculated using Eqs. 5 and 6 for a sech envelope with
+various values of τ . The time-domain waveforms were normalised to have amplitude
+1 Vm−1 . When τ was larger, the multi-cycle THz pulse (red line in panel a, τ = 2 ps)
+tracked the oscillations of the carrier wave (dashed line), while the Fourier amplitude
+spectrum was relatively narrow and was centred at the carrier wave frequency (1 THz).
+
+123
+
+34
+
+Page 10 of 24
+
+Journal of Infrared, Millimeter, and Terahertz Waves (2025) 46:34
+
+Fig. 4 Impact of pulse duration. a Time-domain THz pulses for a sech envelope with different pulse
+durations, τ = 50 fs to 2000 fs (coloured lines). Waveforms are offset for clarity. Dashed lines indicate the
+carrier wave (1 THz frequency, or 1 ps period). b Amplitude spectra of the THz pulses in a
+
+This waveform is representative of narrow-band THz pulses containing a few cycles,
+such as produced by some optical rectification schemes [19], while mode-locked THz
+QCLs [22] and THz FELs [23] generate multi-cycle THz pulses with even larger pulse
+envelopes.
+When the envelope pulse duration was lowered to τ = 200 fs or 500 fs, the waveform
+and spectra (yellow and green lines in Fig. 4) became more representative of broadband
+THz generation, such as achieved via typical optical rectification using laser amplifiers
+(e.g. in LiNbO3 via the tilted-pulse method, or using ZnTe or GaP). For pulse durations
+below τ = 100 fs, the spectrum became ultra-broadband: the spectral peak shifted to
+higher frequencies, and the gradient of the amplitude spectrum at high frequencies —
+the spectral slope – became more shallow. Noting that for a sech envelope, the gradient
+of the amplitude spectrum on a logarithmic y-axis is linear at high frequencies ω  ωc
+(Fig. 4b and Fig. 3b), we derive an expression for the spectral slope. In this limit, the
+amplitude spectrum can be calculated from Eq. 6:
+
+ → ∞)| ≈ |A| π τ sech π τ ω
+| E(ω
+2
+2
+2
+πτ
+= |A|
+π
+τ
+ω/2
+2 e
++ e−π τ ω/2
+−π τ ω/2
+≈ |A|π τ e
+.
+(7)
+From this equation, we can deduce that the amplitude spectrum drops exponentially at
+high frequencies for a sech pulse envelope, and hence has a negative straight line when
+plotted with a log y-axis (e.g. Fig. 4b). Since ln | 
+E(ω → ∞)| = ln(|A|π τ ) − π τ ω/2,
+the gradient is d| 
+E(ω → ∞)|/dω = −π τ/2. This depends only on the duration of
+the pulse envelope. Hence the gradient of the linear spectral slope (on a logarithmic
+y-axis) can yield the duration τ of the THz pulse’s envelope, assuming it has a sech
+shape. Similarly, if the THz pulse envelope was instead proportional to sech2 (t/τ ), the
+high-frequency limit of the Fourier spectral amplitude (Eq. 14) is again exponential
+and has the same spectral slope.
+3.3 Influence of Pulse Arrival and Phase Offset
+The influence of the pulse arrival time and carrier-envelope phase is reported in Fig. 5.
+In panels a and b, single-cycle THz pulses are shown arriving at different times te
+
+123
+
+Journal of Infrared, Millimeter, and Terahertz Waves (2025) 46:34
+
+Page 11 of 24
+
+34
+
+Fig. 5 Influence of pulse arrival time and carrier-envelope phase. a THz time-domain pulses calculated
+using Eq. 5 with ω/2π = 1 THz, τ = 100 fs, tCEP = 0 and various values of te . Black points indicate the
+pulse arrival time (mean arrival time method). Pulses are plotted offset vertically for clarity. b Unwrapped
+phase spectra from DFT of data in a. c THz pulses with te = 0, and varying carrier times 0 ≤ tc ≤ 500 fs,
+corresponding to different carrier-envelope phases 0 ≤ φ0 ≤ π . The dashed lines indicate the sech envelope
+and the black points are the mean arrival time. d Phase spectra corresponding to the cases shown in c
+
+from −200 to 200 fs, and keeping tCEP = 0 (te = tc ) to first discuss the case with
+zero carrier-envelope phase. The amplitude spectra (not shown) are identical, but by
+the Fourier shift theorem changing the centre times of the THz pulse envelope (black
+dots in panel a) produces a linear gradient to the phase, shown unwrapped in panel b.
+The case with te = 0 produces a constant absolute phase −π/2.
+In order to produce physically realistic broadband time-domain pulses even in the
+case of finite carrier-envelope phase (as discussed above with reference to Ref. [25]),
+we follow Ahmed et al.’s procedure and take the DFT of Eq. 5 with φ0 = 0, multiplying
+the complex spectrum by the Heaviside step function, (ω), and taking the inverse
+DFT. This produces an analytic representation of the electric field, 
+E(t), a complex
+time-domain function with no negative frequency components. The case with finite
+CEP can be correctly included by additionally multiplying the complex spectrum by
+a global phase term, eiφ0 , before the inverse DFT. The physical electric field is thus:
+E(t) =
+
+
+
+
+
+F −1 2eiφ0 (ω) E(ω)
+
+,
+
+(8)
+
+where φ0 = ωc tCEP = ωc (tc − te ) is the carrier-envelope phase shift. The factor of 2
+ensures the same amplitude as the original electric field (since half of the amplitude
+is discarded by the Heaviside function).
+Representative THz pulses for different carrier-envelope phases are reported in
+Fig. 5c and d, obtained by setting te = 0 and varying tc . As tc increased, the waveform
+changed shape from single-cycle (tc = 0) to become closer to a symmetric halfcycle (tc = 250 fs), as the carrier wave became more like a cosine. A THz pulse
+with a symmetric shape about the pulse centre (ωc tc = ±π/2) is an even function
+(E(−t) = E(t)), and hence via Fourier theory has a purely real Fourier spectrum with
+zero phase. Conversely, ωc tc = {0, π } results in an odd function (E(−t) = −E(t))
+and a purely imaginary spectrum with φ(ω) = ±π/2. These cases can be seen in
+
+123
+
+34
+
+Page 12 of 24
+
+Journal of Infrared, Millimeter, and Terahertz Waves (2025) 46:34
+
+panel d, where tc = 250 fs corresponds to ωc tc = π/2, and tc = 500 fs corresponds
+to ωc tc = π .
+3.4 Pulse Arrival Time
+The definition of the phase-accurate DFT in Sect. 2 implicitly assumes that the time,
+T0 , from the first point in the series to the centre of the pulse, is known. While this is
+the case if the waveform is calculated from an analytical expression (e.g. Eq. 5), for
+an experimental waveform the value of T0 needs to be input or determined by the DFT
+routine. Here, we provide various approaches to determining the pulse arrival time:
+1. Educated guess. If the THz pulse is close to a single-cycle in shape, manually
+read the time delay where the electric field changes sign between the positive and
+negative extrema. If the THz pulse is more like a symmetric half cycle, take the
+time delay of the largest peak.
+2. Mean arrival time. Calculate the mean arrival timeof the pulse, based on the
+∞
+first-order moment of the normalised intensity, t = −∞ t I (t)dt, where I (t) =
+
+∞
+E 2 (t)/ −∞ E 2 (t)dt.
+3. Time-domain fit. Fit an analytical model of the electric field, such as Eq. 5, to
+determine the arrival time of the envelope.
+4. Group delay. The first derivative of the spectral phase φ(ω) is called the group
+delay, tg (ω) = dφ/dω. Evaluating the group delay at the frequency of maximum
+spectral amplitude, ωm , allows the arrival time of the pulse to be determined. This
+result can be understood from the Fourier shift theorem, as the linear component
+of the spectral phase corresponds to a delay in the time domain.
+The solid circles in Fig. 5a and c indicate the pulse arrival times calculated using the
+mean arrival time method and agree exactly with the input envelope times, indicating
+that the method works in this case. The “educated guess” method requires no extra
+calculations but requires the experimenter’s input, and is thus not automated or as
+precise as the other methods. With finite carrier-envelope phase (e.g. tc = 125 fs in
+Fig. 4c), the educated guess method predicts the wrong arrival time, since the zero
+crossing is not at the peak of the pulse envelope. The mean arrival time can be calculated
+automatically and rapidly via numerical integration and is accurate for pulses that are
+not too complex. For example, it can be used to correct for arrival time differences
+between two THz pulses in dual-beam THz spectroscopy [26]. However, it cannot be
+used for more complex waveforms: for instance, if the data set comprises a pulse train
+created by internal reflections, the time returned by the integral will be pulled later in
+time by the pulse echoes. The time-domain fit method is more complex to implement
+but can be extended to cope with situations involving multiple pulses. Finally, the
+group-delay method is simpler than the time-domain fit to implement and yields the
+same results as the mean arrival time method if the pulse is relatively simple (i.e. if
+the spectral phase is relatively flat). However, the group-delay method stumbles if
+the spectral phase has a complex shape at the frequency of the maximum spectral
+amplitude. This can be the case, for example, if the THz pulse has undergone strong
+dispersion as a result of a resonance near the maximum frequency, or from multiple
+internal reflections [27].
+
+123
+
+Journal of Infrared, Millimeter, and Terahertz Waves (2025) 46:34
+
+Page 13 of 24
+
+34
+
+4 Experimental Results
+Armed with the insights from the previous sections, we present in Sect. 4.1 an analysis
+of experimental pulses from typical broadband and narrowband THz sources: two
+laser-based THz sources (optical rectification in LiNbO3 and a spintronic emitter) and
+a THz free-electron laser. The spectral energy density allows a direct comparison of
+the relative performance of each source, while fits using the phenomenological model
+from Sect. 3 provide insights into pulse parameters. We then discuss, in Sect. 4.2,
+literature reports of the spectral phase of THz and mid-IR sources obtained using
+electro-optic sampling, before providing a step-by-step analysis of the spectral phase
+of a laser oscillator-based THz system in Sect. 4.3.
+4.1 Spectral Energy Density
+Using the DFT with correct amplitude scaling (Sect. 2, Eq. 2) allows the spectral
+energy density as a function of angular frequency or frequency, u(ω) or u( f ), to be
+determined experimentally. Our aim in this section is not to claim the highest time
+domain E(t), pulse energy, or spectral energy density: rather the aim is to show how
+the spectral energy density of sources of THz pulses can be quantitatively compared.
+Starting from the time-domain definition of the instantaneous energy density of an
+electromagnetic wave in free space, u(t) = 0 c|E(t)|2 , the energy per pulse per unit
+area, U , can be calculated from
+ ∞
+ ∞
+u(t)dt = 0 c
+|E(t)|2 dt
+U=
+−∞
+−∞
+ ∞
+ ∞
+0c
+=
+|E(ω)|2 dω =
+u(ω)dω,
+(9)
+2π −∞
+−∞
+where Parseval’s theorem (Eq. 15) was used to convert the time-domain integral
+to a frequency-domain integral. Therefore, the spectral energy density (assuming our ‘Physics’ definition of the scaling in the Fourier transform) is u(ω) =
+2 /(2π ) or u( f ) =
+
+ f )|2 . The SI units for u( f ) are J m−2 s, or J
+0 c| E(ω)|
+0 c| E(
+−2
+−1
+m Hz , and hence plotting the spectral energy density in units of J m−2 THz−1
+allows an easy estimate of the energy fluence, U . For example, a THz source with
+1 THz bandwidth and u( f ) ≃ 1 J m−2 THz−1 will have U ≃ 1 J m−2 .
+If the spatial profile of the THz beam is known, for example using a THz camera
+or a knife-edge measurement, then the total energy per pulse, E pulse , can be obtained
+by integrating over the area:
+ 
+E pulse = U
+g(x, y)d xd y = 2π σ 2 U ,
+(10)
+where g(x, y) is the beam profile, assumed here to be a 2D Gaussian with standard
+deviation σ in both cross-sectional co-ordinates, x and y. Here U is the peak energy
+per pulse per unit area at the centre of the THz beam, which is the area sampled in
+electro-optic sampling with a small gate beam. In the example of U ≃ 1 J m−2 , a
+
+123
+
+34
+
+Page 14 of 24
+
+Journal of Infrared, Millimeter, and Terahertz Waves (2025) 46:34
+
+reasonably small THz beam (say σ = 400 μm) thus has E pulse ≃ 1 μJ. The average
+power of the THz beam is then the repetition rate of the source multiplied by E pulse .
+If the amplitude of the time-domain electric field E(t) is not determined directly in
+a THz spectrometer (e.g. the electro-optic or photoconductive signal is in arbitrary
+units), then common practise is to use the measured THz pulse energy and beam
+profile to deduce the electric field strength by substituting Eq. 9 in Eq. 10 and scaling
+the electric field until the calculated pulse energy matches the experiment.
+In Fig. 6, we show the THz electric field of THz pulses from three different sources:
+(a) the TELBE superradiant undulator source [24], (b) a laser-driven source using
+LiNbO3 , and (c) a laser-excited spintronic emitter. The spectral energy density, u( f ),
+of each source can be readily compared in Fig. 6d. The TELBE source produced
+a THz beam with centre frequency 0.68 THz, repetition rate R = 50 kHz and an
+average power of around 32 mW, corresponding to E pulse = 0.65 μJ. The multi-cycle
+THz pulse was sampled by electro-optic detection using a synchronised slave laser
+[24], and the THz electric field is reported in Fig. 6a. The time-domain electric field
+amplitude was scaled such that the integrated pulse energy matched the experimental
+value, and assuming the pulse was focusable to σ = 300 μm. The peak time-domain
+electric field is then around 87 kV/cm, or a maximum spectral energy density |u( f )| =
+13.5 Jm−2 THz−1 , Fig. 6d. The mean time of the pulse was 4.0 ps past the maximum
+electric field, owing to the asymmetry of the pulse. As a class of intense narrowband
+sources with high spectral energy density, THz FELs have found use recently in studies
+of THz harmonic generation [24, 28].
+The peak time-domain electric field produced following fs excitation of LiNbO3 is
+reported in Fig. 6b, following the tilted-pulse front method [17], using a 40 fs, 1 kHz
+Ti:sapphire amplifier and a 1 mJ excitation pulse, and electro-optic detection using a
+200 μm-thick GaP crystal [29]. A peak electric field of around 650 kV/cm and THz
+pulse energy E pulse = 1 μJ were obtained, with a beam radius σ = 200 μm measured
+by a THz camera. While the energy per pulse exceeded that for the TELBE data, the
+peak spectral energy density was around 6 times lower, u( f ) = 2.5 Jm−2 THz−1 , as a
+result of the more broadband spectrum, reaching 3.8 THz before hitting the noise floor.
+
+Fig. 6 a Multi-cycle THz pulse produced by TELBE, running at 0.68 THz. The black spot is the pulse
+arrival time calculated from the mean-time method. b Electric field produced by LiNbO3 photoexcited by
+a 1 mJ, 800 nm, 40fs laser pulse. c As b but for a spintronic emitter. d Spectral energy density u( f ) for the
+THz sources in a–c, shown over frequency range where the signal exceeded the noise floor (which varied
+from experiment to experiment)
+
+123
+
+Journal of Infrared, Millimeter, and Terahertz Waves (2025) 46:34
+
+Page 15 of 24
+
+34
+
+The same fs laser and EOS scheme was instead used to determine the THz pulse from
+a commercial trilayer spintronic emitter [18] from TeraSpinTec, in an optical-pump,
+THz probe spectrometer [30] that achieved around 50 kV/cm peak electric field (σ =
+200 μm, E pulse = 3.8 nJ), Fig. 6c. Below 3.8 THz, the spectral energy density was
+lower than that for the LiNbO3 source, but the more broadband nature of the emission
+allowed greater energy density at higher frequencies. Fits of the phenomenological
+time-domain model reported in Sect. 3 (Eq. 8, using a sech pulse) are also shown in the
+figure (dashed lines), with THz pulse durations τ = 100 fs, τ = 200 fs and τ = 4 ps
+for the spintronic source, LiNbO3 and TELBE data, respectively. Note that the fit
+quality in the time domain was reasonable for the laser-based THz sources, but the fit
+did not capture the more complex pulse structure of TELBE at times above 5 ps.
+4.2 Spectral Phase: Literature Reports
+Only a limited number of papers in the time-domain spectroscopy community have
+reported the spectral phase, of which the following is a representative (but nonexhaustive!) list. Leitenstorfer et al. [31] reported ultrabroadband amplitude and phase
+spectra from p − i − n diodes, with complex phase that decreased from 3 rad at low
+frequency to 1 rad at 3 THz, before remaining relatively flat up to the LO-phonon
+frequency of InP, where it varied rapidly. Kübler et al. showed the electric field of
+ultrabroadband mid-infrared pulses produced and detected by GaSe, with a spectral
+maximum at 30 THz [32]. They assumed a Gaussian envelope for the 3-cycle electric
+field pulse, which had 28 fs duration. The spectral phase was below 1 rad from 10 to
+100 THz, which is consistent with their cosine-like electro-optic signal and our discussion above with reference to Fig. 5. Knorr et al. reported the electric field of 20 THz
+mid-infrared pulses detected using thin GaSe flakes [27], and showed a relatively flat
+spectral phase from 15 to 30 THz, but with a rapidly-increasing spectral phase at lower
+frequencies. The carrier-envelope phase was not determined, as the time-domain peak
+electric field was assumed to be the centre of the pulse envelope. Ultrabroadband THz
+pulses from spintronic emitters were first reported by Seifert et al. [18], and were
+found to have close to zero spectral phase over a 30 THz bandwidth, signifying chirpfree (Fourier limited) pulse durations. However, this cannot be seen straightforwardly
+from the reported time-domain electro-optic signal, which had a finite pulse arrival
+time (250 fs), which would imply a linear slope to the phase (not reported), and an
+asymmetric pulse shape, which should give finite (non-zero) CEP (Fig. 5).
+In the above experimental works the spectral phase was not used to uncover the
+carrier-envelope phase or the group delay. An extension of frequency-resolved optical
+grating (FROG) was reported to yield the CEP of a half-cycle THz pulse [33] to be
+around 2 ◦ . While the electric field waveform from the retrieved FROG spectrogram
+was similar to that directly obtained from EOS, the spectral phase from EOS was not
+reported. Control of the CEP for a THz pulse was reported using Fresnel prisms [5],
+where the input pulses had a complicated φ(ω) ranging from φ(0.5THz) = −1.5 rad,
+to φ(1.75THz) = 0 rad, to φ(2.5THz) = −2.5 rad. Although the origin of this complex φ(ω) was not discussed, and the absolute spectral phase was not used to determine
+the CEP, rotating the Fresnel prisms did produce the expected changes in CEP (using
+the difference in spectral phase for different prism angles). Allerbeck et al. demon-
+
+123
+
+34
+
+Page 16 of 24
+
+Journal of Infrared, Millimeter, and Terahertz Waves (2025) 46:34
+
+strated how to modify the CEP of a THz pulse using frustrated total internal reflection
+in a prism coupled to a metal mirror [8]. A carrier-envelope phase model (similar to
+Eq. 5 but with a Gaussian envelope), and which is not fully valid for single-cycle
+pulses with arbitrary CEP [25], was used to fit the time-domain waveforms and infer
+the CEP [8]. Finally, Zhang et al. examined the spectral phase of the THz radiation
+produced by a DC-biased laser-induced plasma in air and found that changing the
+position of the bias along the filament altered the CEP of the THz pulse, as deduced
+from the zero-frequency limit of the spectral phase [34].
+4.3 Experimental Phase Spectra
+Here, we provide a detailed analysis of the absolute spectral phase of a typical source
+of pulsed THz radiation, in order to demonstrate that the CEP, group delay and chirp
+can be readily obtained from φ(ω). We recorded the time-domain THz waveform
+from an interdigitated photoconductive switch, made on semi-insulating GaAs and
+photoexcited with 800 nm central wavelength pulses from a mode-locked Ti:sapphire
+oscillator (Newport Spectra Physics Mai Tai) with a pulse duration of 100 fs [35]. Four
+off-axis parabolic mirrors (3” focal length, 2” diameter) were placed in a (a, a)(a, a)
+geometry, as described in Ref. [6], to collect and focus the THz radiation to the
+sample plane and then the detection crystal. Electro-optic sampling was performed
+using a 200 μm-thick (111)-oriented GaP detection crystal on a 1 mm-thick (100) GaP
+substrate. The entire THz beam path was purged with nitrogen gas.
+We report in Fig. 7 the time- and frequency-domain electro-optic signals, S(t) and
+
+S(ω), obtained for this spectrometer (red curves). The pulse was close to single-cycle
+in shape [panel a], and had frequency components spanning from 100 to 7.5 THz [panel
+b] before hitting the noise floor. The absolute phase of the electro-optic signal, reported
+in Fig. 7c, started close to −π/2 at low frequencies (red line), as expected based on
+the discussion in Sect. 3. While the spectral phase was relatively flat to 3.5 THz, at
+higher frequencies the phase began to increase dramatically. This can be understood
+as a result of the electro-optic sampling process: the measured electro-optic signal
+does not have exactly the same temporal shape as the true electric field of the THz
+pulse incident on the detection crystal [31, 36]. For example, in the crystal the phase
+velocity of THz radiation and the group velocity of the infrared gate pulse are different,
+
+Fig. 7 Experimental THz pulse emitted by a photoconductive emitter, compared with the THz pulse model.
+a Raw electro-optic signal S(t) before deconvolving the detector’s response (red); after deconvolving the
+detector’s response (blue). A fit using Eq. 5 is shown by the orange line. b and c The amplitude and phase
+DFT spectra of the data in a
+
+123
+
+Journal of Infrared, Millimeter, and Terahertz Waves (2025) 46:34
+
+Page 17 of 24
+
+34
+
+and hence after propagating some distance through the crystal, they may no longer
+be in phase. This introduces a non-linear spectral phase, or chirp, to the electro-optic
+signal. Deconvolving the detector’s complex response function is well described in
+the literature [31, 36, 37], and we detail our particular implementation in Appendix 4.
+
+Correcting for the response function, R(ω),
+of the 200 μm-thick GaP electro-optic
+crystal over the range below 7.5 THz produces the blue lines in panels b and c, which
+show the amplitude and phase of the electric field. Above 7.5 THz the electro-optic
+signal could not be corrected, as the response function had a minimum strong enough
+that the electro-optic signal dropped below the noise floor. The spectral amplitude of
+the electric field is marginally higher than the electro-optic signal in the range 2 THz
+
+to 7.5 THz as a result of | R(ω)|
+being less than 1 in this range. After correction, the
+spectral phase is much flatter, implying that the THz pulse incident onto the detector
+was relatively free of chirp.
+The time-domain pulse, E(t), was close to single-cycle in shape and can be accurately modelled via Eq. 8, as illustrated by the yellow line in Fig. 7a. A time-domain fit
+yielded a pulse arrival time te = 10.1 ± 0.2 fs and duration τ = 83 ± 1 fs, along with a
+carrier frequency f c = 1.89 ± 0.01 THz and carrier-envelope time tCEP = −35 ± 1 fs.
+The amplitude and phase of the model in the frequency domain are also in good agreement with the experimental data. In particular, the small negative tCEP reduced the
+constant spectral phase φ(ω → 0) below −π/2 (panel c), while the small te gave
+the spectral phase a small positive slope. It is also clear that the THz pulse envelope
+was as short as possible: it had minimal chirp, and a duration that was similar to the
+specified duration of the fs laser used (100 fs).
+Finally, the experimental amplitude spectra from photoconductive emission (Fig. 7),
+the spintronic emitter, and optical rectification (Fig. 6) all exhibited an exponential decay at high frequency. Fourier theory attributes the spectral behaviour at
+high frequencies to the fastest time-domain dynamics of the THz pulse, which
+should correspond to the fastest physical process, potentially the temporal intensity envelope, I (t) ∝ E 2 (t), of the fs laser used (here E(t) refers to the fs pulse’s
+electric field). In this situation, the THz spectral tail inherits its decay behaviour
+from the pump laser’s envelope, for example, a Gaussian spectrum from a Gaussian input time-domain pulse (Fig. 3b). THz emission via optical rectification follows
+d2
+(2) d 2 [E 2 (t)] ∝ d 2 [I (t)]. In the frequency domain, taking
+E THz (t) ∝ dt
+2 [P(t)] ∝ χ
+dt 2
+dt 2
+the Fourier transform yields E THz (ω) ∝ ω2 I (ω), showing that the THz spectrum
+follows the incident pulse’s spectrum. A similar argument can be made for photoconductive or spintronic sources, which are based on transient photocurrents J (t): the
+far-field THz emission is E THz (t) ∝ d J (t)/dt and hence the initial rise in photocurrent J (t) ∝ E 2 (t) tracks the intensity envelope of the fs laser. If this is the fastest
+dynamic process it will control the shape of the THz spectrum at high frequencies.
+The observed exponential tail in frequency is consistent with a time-domain sech
+or sech2 pulse envelope (see Eqs. 7 and 14), which both have exponential tails at high
+frequencies. If the time-domain pulse had a Gaussian envelope, the spectral amplitude
+would drop more rapidly than seen experimentally (Fig. 3b). Sech2 intensity envelopes
+are typical of fs laser oscillators and can thus lead to a sech2 time-domain component in
+the emitted THz field, or an exponential frequency dependence. If a Gaussian spectrum
+
+123
+
+34
+
+Page 18 of 24
+
+Journal of Infrared, Millimeter, and Terahertz Waves (2025) 46:34
+
+or time-domain pulse envelope were instead obtained, it might imply a process has
+randomised the arrival time of the THz pulse somewhat (e.g. random error in a rapidscan delay line), rather than a THz pulse with bandwidth limited by a sech-like fs
+pulse envelope.
+
+5 Conclusion
+In this article, we presented aspects of Fourier theory as applied to electromagnetic
+pulses, including how to ensure phase and amplitude accuracy when using the discrete Fourier transform (Sect. 2), and a simple model of single- and multi-cycle light
+pulses (Sect. 3). Amplitude accuracy allowed the spectral energy density of disparate
+experimental THz sources to be compared (Sect. 4), while phase accuracy allowed the
+absolute phase to be calculated robustly, yielding the carrier-envelope phase, pulse
+arrival time, and inherent chirp of a THz pulse. Our aim was to provide a single reference that provides insights into pulse analysis for time-domain ultrafast spectroscopy
+methods. Although we presented and validated our methods using data from THz
+time-domain spectroscopy, the approaches summarised here are equally applicable
+to mid-infrared and visible time-domain spectroscopic methods that use electro-optic
+sampling (or similar approaches) to uncover the electric field of light pulses [2–4].
+The accurate determination of the pulse arrival time may prove useful in THz time-offlight, layer thickness, or tomography applications [38], and further helps to correct
+arrival time differences in dual-beam THz spectroscopy [26]. The ability to find the
+carrier-envelope phase easily from the absolute spectral phase will allow setups to be
+optimised for maximal peak electric field [8], relevant for nonlinear THz spectroscopy
+techniques such as 2D THz and THz STM. The methods reviewed may prove useful for researchers in other areas of ultrafast spectroscopy, such as multidimensional
+coherent spectroscopy [39], which use Fourier transforms to perform data analysis.
+
+Appendix 1: Useful results from continuous Fourier transforms
+Some standard Fourier transforms that are of use to model ultrafast pulses of light are
+as follows.
+Sine. The strongest frequency component of a light pulse is its “carrier frequency,”
+the frequency of the maximum spectral amplitude. For a time-domain sine wave f (t) =
+sin(ωc t) oscillating with angular carrier frequency ωc the CFT is
+f(ω) = iπ (δ(ω − ωc ) − δ(ω + ωc )) .
+
+(11)
+
+Gaussian. As a standard function, the Gaussian or normal distribution is often used
+to model the envelope of a light pulse. For a Gaussian profile centred at time t = 0,
+2
+2
+the pulse can be described by g(t) = Ae−t /2σ , where a shorter pulse has a smaller
+standard deviation σ . The CFT of g(t) is then
+(ω) =
+g
+
+123
+
+ ∞
+−∞
+
+g(t)eiωt dt =
+
+2π σ 2 e−ω σ /2 ,
+2 2
+
+(12)
+
+Journal of Infrared, Millimeter, and Terahertz Waves (2025) 46:34
+
+Page 19 of 24
+
+34
+
+and hence the Fourier transform of a Gaussian time-domain signal has a Gaussian
+profile in the frequency domain.
+sech. The hyperbolic secant function, sech(t) = 1/ cosh(t) = 2/(et +e−t ), is often
+used to model the pulse envelope of light pulses from femtosecond lasers. Writing the
+pulse envelope as f e (t) = sech(t/τ ) for pulse duration τ , the CFT is
+πτ
+
+f e (ω) = π τ sech
+ω ,
+2
+
+(13)
+
+and hence the Fourier transform of a sech time-domain signal also has a sech profile
+in the frequency domain.
+sech2 . Since the intensity envelopes of femtosecond laser pulses are often modelled
+as being proportional to sech2 (t/τ ), it is useful to know the corresponding CFT:
+F[sech2 (t/τ )] =
+
+ωτ
+πτ
+π τ 2ω
+,
+=
+2 sinh π τ2 ω
+eπ τ ω/2 − e−π τ ω/2
+
+(14)
+
+where the last expression can be readily taken in the high-frequency limit to show that
+the spectrum decays exponentially at high frequencies.
+Parseval’s theorem. The integral of the modulus squared of a function in the time
+domain and frequency domain are linked by Parseval’s theorem:
+ ∞
+
+1
+|E(t)| dt =
+2π
+−∞
+2
+
+ ∞
+−∞
+
+2
+
+| E(ω)|
+dω,
+
+(15)
+
+or in discrete form:
+∞
+
+m=−∞
+
+|E m (tm )|2 δt =
+
+∞
+1  
+| E k (ωk )|2 δωk .
+2π
+
+(16)
+
+k=−∞
+
+for discrete times tm and discrete angular frequencies δωk . Parseval’s theorem can
+be used to verify numerically whether the amplitude spectrum of the discrete Fourier
+transform is scaled correctly, by comparison to the sum (or integral) of the time domain.
+Fourier shift theorem. For a function f (t) with Fourier transform 
+f (ω), if the
+function is shifted in the time domain to f (t − T0 ), then the Fourier transform of the
+shifted function can be written
+F[ f (t − T0 )] = eiωT0 
+f (ω).
+
+(17)
+
+Thus, the Fourier transform of the time-shifted function has had its linear phase
+changed by ωT0 relative to the unshifted Fourier transform.
+Product with sine. For a time-domain function h(t) = f (t) sin(ωc t), its CFT can
+be shown to be
+f(ω + ωc ) − f(ω − ωc )
+
+,
+(18)
+h(ω) =
+2i
+allowing 
+h(ω) to be determined if f(ω) is already known.
+
+123
+
+34
+
+Page 20 of 24
+
+Journal of Infrared, Millimeter, and Terahertz Waves (2025) 46:34
+
+Appendix 2: Discrete Fourier transform
+To derive the phase-corrected DFT of Eq. 2, we return to the example of the discretely sampled Gaussian. This peaks at element m 0 (time T0 ), and hence has the
+2
+form gm = Ae−(tm −T0 ) /2σ 2 . Using Eq. 1 the DFT of the discretely sampled Gaussian, g
+k , therefore approximates the continuous Fourier transform of the time-shifted
+continuous function g(t − T0 ), or:
+k ≃ F[g(t − T0 )] = eiωt0 g
+g
+(ω)
+
+(19)
+
+where g
+(ω) is as above, and the second equality is via the Fourier time-shift theorem.
+The CFT of the time-shifted pulse, and the DFT of the Gaussian series, therefore both
+have a finite argument, ωT0 , rather than the zero phases expected for the CFT of a
+Gaussian centred at t = 0. Re-arranging Eq. 19, one finds that the desired information,
+k .
+the complex spectrum g
+(ω) of a Gaussian, can be obtained from g
+(ω) ≃ e−iωT0 g
+While this specific example discussed the FT of a Gaussian, the Fourier shift theorem applies generally to an arbitrary input pulse E(t), and hence we generalise to
+k . This result allows one to derive
+write 
+E(ωk ) = e−iωk T0 F[E(t − T0 )] ≃ e−iωk T0 E
+the phase-corrected DFT of Eq. 2 from the phase-ambiguous version in Eq. 1.
+
+Appendix 3: Python code
+The following Python routines use the numpy module “fft” to calculate the complex
+Fourier transform of the data “ydata”, which is a function of the time variable “time”.
+The complex spectrum as a function of positive and negative frequency is returned.
+3.1 Forwards Fourier transform
+from numpy import fft, pi, exp
+i=1j
+
+# import required functions
+# define the imaginary number
+
+def takeFFT(time,ydata,T0=0.0e-12):
+n = len(time)
+dt= abs(time[1]-time[0])
+####### CALCULATE THE DFT USING NUMPY
+fftdata = n * fft.ifft(ydata,n=n)
+# Notes: - the ifft routine is used as it uses exp(i omega t).
+#
+- numpy’s ifft divides by n, so need to scale by n to be
+#
+able to use this as the forward transform.
+####### WORK OUT THE FREQUENCY ELEMENTS
+freq=fft.fftfreq(n=n, d=dt)
+# Notes: - freq runs from 0 -> f_max then -f_max -> -1/T,
+#
+where f_max = 1/dt for time step "dt".
+####### SHIFT THE DFT
+freq = fft.fftshift(freq)
+
+123
+
+Journal of Infrared, Millimeter, and Terahertz Waves (2025) 46:34
+
+Page 21 of 24
+
+34
+
+fftdata = fft.fftshift(fftdata)
+# Notes: - this makes the sequence run from -f_max to +f_max
+#
+so that it is symmetric about zero frequency, like the CFT
+omega = 2*pi*freq
+####### CORRECT THE DFT SO THAT IT AGREES WITH THE CFT
+fftdata = fftdata * dt * exp(-i * omega * T0)
+# Notes: - scaling factor "dt" needed for correct amplitude
+#
+- phase factor exp(-i * omega * T0) accounts for pulse
+#
+centred at time T0
+return omega, fftdata
+
+3.2 Inverse Fourier transform
+def takeIFFT(omega,E_omega,T0=0.0e-12):
+delta_omega=omega[1]-omega[0]
+###### WORK OUT Ek
+Ek = E_omega * exp(i*omega*T0)
+# Note: - input to DFT routine needs to use standard DFT with relative
+phase
+###### SHIFT THE DFT
+Ek = fft.ifftshift(Ek)
+# Note: this puts the sequence back into the right order
+###### WORK OUT THE TIME DOMAIN FROM THE INVERSE TRANSFORM AND SCALE
+IT APPROPRIATELY
+Em = fft.fft(Ek)*delta_omega/(2*pi)
+# Here delta_omega/2 pi = 1/(n dt)
+return Em
+
+Appendix 4: Detector response function
+In the time domain, the detected electro-optic signal S(t) is related to the THz electric
+field E(t) by S(t) = R(t)  E(t), where the influence of the detection crystal is
+captured by the convolution with the impulse response function, R(t). In the frequency
+domain, via the convolution theorem, the electro-optic signal is 
+S(ω) = 
+R(ω) 
+E(ω),
+and hence we can determine the THz electric field from 
+E(ω) = 
+S(ω)/ 
+R(ω). We used
+the standard approach to determine 
+R(ω): [37]
+e
+
+R(ω)
+= r41 (ω)
+
+ik P L − 1.0
+
+ik P L
+
+(20)
+
+
+
+where k P = ω n
+(ω)/c − 1/vg , for a crystal with thickness L, THz complex refractive index n
+, and a probe beam with group velocity vg . This response function includes
+the velocity mismatch between the THz and probe pulse as a result of the detection
+
+123
+
+34
+
+Page 22 of 24
+
+Journal of Infrared, Millimeter, and Terahertz Waves (2025) 46:34
+
+crystal’s frequency-dependent refractive index [36], as well as the variation in the
+
+is comelectro-optic coefficient r41 (ω) with frequency [31]. Note that because R(ω)
+plex, and has a phase that is linear in the angular frequency, by the Fourier shift theorem
+
+dividing by R(ω)
+changes the arrival time of the THz pulse in the time domain. Here,
+we accounted for this shift so that S(t) and E(t) both had te = 0, allowing a more
+straightforward comparison of the temporal shapes before and after correcting for the
+detector’s response.
+Acknowledgements Parts of this research were carried out at ELBE at the Helmholtz-Zentrum Dresden
+- Rossendorf e.V., a member of the Helmholtz Association. The authors would like to thank the TELBE
+team, in particular A. Arshad, J.-C. Deinert, I. Ilyakov, A. Ponomaryov and G. L. Prajapati, for support.
+Author Contributions J.L. wrote the main manuscript text, with contributions from N.C. Experimental data
+were acquired by N.C., J.D., J.M.W., and R.P., and analysed by N.C. and J.L. Theoretical models and codes
+were developed by J.L. All authors reviewed the manuscript.
+Funding The authors would like to acknowledge funding from the EPSRC (UK) (Grant No. EP/V047914/1)
+the European Union’s Horizon Europe research and innovation programme under grants 101131414
+(NEPHEWS) and 101103873 (UltraBat).
+Data Availability Data is available from the authors upon reasonable request.
+
+Declarations
+Ethical Approval N/A
+Competing Interests The authors declare no competing interests.
+Open Access This article is licensed under a Creative Commons Attribution 4.0 International License, which
+permits use, sharing, adaptation, distribution and reproduction in any medium or format, as long as you give
+appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence,
+and indicate if changes were made. The images or other third party material in this article are included
+in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the material. If
+material is not included in the article’s Creative Commons licence and your intended use is not permitted
+by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the
+copyright holder. To view a copy of this licence, visit http://creativecommons.org/licenses/by/4.0/.
+
+References
+1. J. Lloyd-Hughes and T.-I. Jeon. A review of the terahertz conductivity of bulk and nano-materials. J.
+Infrared Milli Terahz Waves, 33:871, 2012.
+2. R. Huber, A. Brodschelm, F. Tauser, and A. Leitenstorfer. Generation and field-resolved detection of
+femtosecond electromagnetic pulses tunable up to 41THz. Appl. Phys. Lett., 76:3191–3193, 2000.
+3. D. Zimin, M. Weidman, J. Schötz, M. F. Kling, V. S. Yakovlev, F. Krausz, and N. Karpowicz. Petahertzscale nonlinear photoconductive sampling in air. Optica, 8:586–590, 5 2021.
+4. A. Herbst, K. Scheffter, M. M. Bidhendi, M. Kieker, A. Srivastava, and H. Fattahi. Recent advances
+in petahertz electric field sampling. Journal of Physics B: Atomic, Molecular and Optical Physics,
+55:172001, 8 2022.
+5. Y. Kawada, T. Yasuda, and H. Takahashi. Carrier envelope phase shifter for broadband terahertz pulses.
+Optics Letters, 41:986–989, 3 2016.
+
+123
+
+Journal of Infrared, Millimeter, and Terahertz Waves (2025) 46:34
+
+Page 23 of 24
+
+34
+
+6. N. Chopra and J. Lloyd-Hughes. Optimum optical designs for diffraction-limited terahertz spectroscopy
+and imaging systems using off-axis parabolic mirrors. J. Infrared Milli Terahz Waves, 44:981–997, 12
+2023.
+7. P. Kužel, M. A. Khazan, and J. Kroupa. Spatiotemporal transformations of ultrashort terahertz pulses.
+J. Opt. Soc. Am. B, 16:1795–1800, 10 1999.
+8. J. Allerbeck, J. Kuttruff, L. Bobzien, L. Huberich, M. Tsarev, and B. Schuler. Efficient and continuous carrier-envelope phase control for terahertz lightwave-driven scanning probe microscopy. ACS
+Photonics, 10:3888–3895, 11 2023.
+9. J. Lloyd-Hughes, P. M. Oppeneer, T. P. Dos Santos, A. Schleife, S. Meng, M. A. Sentef, M. Ruggenthaler, A. Rubio, I. Radu, M. Murnane, X. Shi, H. Kapteyn, B. Stadtüller, K. M. Dani, F. H. Da Jornada,
+E. Prinz, M. Aeschlimann, R. L. Milot, M. Burdanova, J. Boland, T. Cocker, and F. Hegmann. The
+2021 ultrafast spectroscopic probes of condensed matter roadmap. J. Phys.: Cond. Matt., 33:353001,
+7 2021.
+10. P. U. Jepsen. Phase retrieval in terahertz time-domain measurements: a “how to” tutorial. J. Infrared
+Milli Terahz Waves, 40:395–411, 3 2019.
+11. E. M. Vartiainen, Y. Ino, R. Shimano, M. Kuwata-Gonokami, Y. P. Svirko, and K. E. Peiponen.
+Numerical phase correction method for terahertz time-domain reflection spectroscopy. J. Appl. Phys.,
+96:4171–4175, 2004.
+12. J. Lloyd-Hughes. Github repository, 2024. https://github.com/jameslh1/dft
+13. Python Numpy; MathWorks Matlab.
+14. C. D. W. Mosley, M. Failla, D. Prabhakaran, and J. Lloyd-Hughes. Terahertz spectroscopy of anisotropic
+materials using beams with rotatable polarization. Scientific Reports, 7:12337, 2017.
+15. H. Ou, R. I. Stantchev, X. Chen, T. Blu, M. Semtsiv, W. T. Masselink, A. Hernandez Serrano, G. Costa,
+J. Young, N. Chopra, J. Lloyd-Hughes, and E. MacPherson. Simultaneous measurement of orthogonal
+terahertz fields via an emission multiplexing scheme. Opt. Expr., 32:5567–5581, 2 2024.
+16. M. C. Hoffmann, K.-L. Yeh, J. Hebling, and K. A. Nelson. Efficient terahertz generation by optical
+rectification at 1035 nm. Opt. Expr., 15:11706–11713, 2007.
+17. H. Hirori, A. Doi, F. Blanchard, and K. Tanaka. Single-cycle terahertz pulses with amplitudes exceeding
+1 MV/cm generated by optical rectification in LiNbO3 . Appl. Phys. Lett., 98:091106, 2011.
+18. T. Seifert, S. Jaiswal, U. Martens, J. Hannegan, L. Braun, P. Maldonado, F. Freimuth, A. Kronenberg, J. Henrizi, I. Radu, E. Beaurepaire, Y. Mokrousov, P. M. Oppeneer, M. Jourdan, G. Jakob, D.
+Turchinovich, L. M. Hayden, M. Wolf, M. Münzenberg, M. Kläui, and T. Kampfrath. Efficient metallic
+spintronic emitters of ultrabroadband terahertz radiation. Nature Photonics, 10:483–488, 2016.
+19. C. D. W. Mosley, D. S. Lake, D. M. Graham, S. P. Jamison, R. B. Appleby, G. Burt, and M. T. Hibberd.
+Large-area periodically-poled lithium niobate wafer stacks optimized for high-energy narrowband
+terahertz generation. Opt. Expr., 31:4041–4054, 2023.
+20. N. M. Froberg, B. B. Hu, X.-C. Zhang, and D. H. Auston. Terahertz radiation from a photoconducting
+antenna array. IEEE J. Quantum Electron., 28:2291–2301, 1992.
+21. A. S. Weling, B. B. Hu, N. M. Froberg, and D. H. Auston. Generation of tunable narrow-band THz
+radiation from large aperture photoconducting antennas. Appl. Phys. Lett., 64:137–139, 1994.
+22. S. Barbieri, M. Ravaro, P. Gellie, G. Santarelli, C. Manquest, C. Sirtori, S. P. Khanna, E. H. Linfield,
+and A. G. Davies. Coherent sampling of active mode-locked terahertz quantum cascade lasers and
+frequency synthesis. Nature Photonics, 5:306–313, 4 2011.
+23. B. Green, S. Kovalev, V. Asgekar, G. Geloni, U. Lehnert, T. Golz, M. Kuntzsch, C. Bauer, J. Hauser, J.
+Voigtlaender, B. Wustmann, I. Koesterke, M. Schwarz, M. Freitag, A. Arnold, J. Teichert, M. Justus,
+W. Seidel, C. Ilgner, N. Awari, D. Nicoletti, S. Kaiser, Y. Laplace, S. Rajasekaran, L. Zhang, S.
+Winnerl, H. Schneider, G. Schay, I. Lorincz, A. A. Rauscher, I. Radu, S. Mährlein, T. H. Kim, J. S.
+Lee, T. Kampfrath, S. Wall, J. Heberle, A. Malnasi-Csizmadia, A. Steiger, A. S. Möller, M. Helm, U.
+Schramm, T. Cowan, P. Michel, A. Cavalleri, A. S. Fisher, N. Stojanovic, and M. Gensch. High-Field
+High-Repetition-Rate Sources for the Coherent THz Control of Matter. Scientific Reports, 6:1–9, 2
+2016.
+24. M. Chen, T. V. A. G. de Oliveira, I. Ilyakov, T. Nörenberg, F. Kuschewski, J.-C. Deinert, N. Awari,
+A. Ponomaryov, M. Kuntzsch, S. C. Kehr, L. M. Eng, M. Gensch, and S. Kovalev. Terahertz-slicing an all-optical synchronization for 4th generation light sources. Optics Express, 30(15):26955–26966,
+July 2022.
+25. S. Ahmed, P. Hamm, and J. Savolainen. The effect of the Gouy phase in optical-pump-THz-probe
+spectroscopy. Opt. Expr., 22:4256–4266, 2 2014.
+
+123
+
+34
+
+Page 24 of 24
+
+Journal of Infrared, Millimeter, and Terahertz Waves (2025) 46:34
+
+26. N. Chopra and J. Lloyd-Hughes. Dual-beam THz spectrometer with low-aberration optics and off-axis
+multipixel photoconductive emitters for reduced systematic errors. ACS Photonics, 12(2):917–924,
+2025.
+27. M. Knorr, P. Steinleitner, J. Raab, I. Gronwald, P. Merkl, C. Lange, and R. Huber. Ultrabroadband
+etalon-free detection of infrared transients by van-der-Waals contacted sub-10-μm gase detectors.
+Optics Express, 26:19059–19066, 7 2018.
+28. F. Meng, F. Walla, S. Kovalev, J.-C. Deinert, I. Ilyakov, M. Chen, A. Ponomaryov, S. G. Pavlov, H.W. Hübers, N. V. Abrosimov, C. Jungemann, H. G. Roskos, and M. D. Thomson. Higher-harmonic
+generation in boron-doped silicon from band carriers and bound-dopant photoionization. Physical
+Review Research, 5(4):043141, November 2023.
+29. R. Degl’Innocenti, Y. Lu, A. M. Zaman, J. M. Woolley, N. Chopra, W. Tadbier, W. Michailow,
+S. Hofmann, and J. Lloyd-Hughes. Terahertz harmonic generation and nonlinear spectroscopy of
+metamaterial-gated/graphene resonators. APL Photonics, X(Y), 2025.
+30. A. Ren, H. Wang, L. Dai, J. Xia, X. Bai, E. Butler-Caddle, J. A. Smith, H. Lai, J. Ye, X. Li, S. Zhan,
+C. Yao, Z. Li, M. Tang, X. Liu, J. Bi, B. Li, S. Kai, R. Chen, H. Yan, J. Hong, L. Yuan, I. P. Marko,
+A. Wonfor, F. Fu, S. A. Hindmarsh, A. M. Sanchez, J. Lloyd-Hughes, S. J. Sweeney, A. Rao, N. C.
+Greenham, J. Wu, Y. Li, Q. Cheng, R. H. Friend, R. V. Penty, I. H. White, H. J. Snaith, and W. Zhang.
+High-bandwidth perovskite photonic sources on silicon. Nature Photonics, 17(9):798–805, September
+2023. Publisher: Nature Publishing Group.
+31. A. Leitenstorfer, S. Hunsche, J. Shah, M. C. Nuss, and W. H. Knox. Detectors and sources for ultrabroadband electro-optic sampling: Experiment and theory. Appl. Phys. Lett., 74:1516–1518, 1999.
+32. C. Kübler, R. Huber, S. Tübel, and A. Leitenstorfer. Ultrabroadband detection of multi-terahertz field
+transients with GaSe electro-optic sensors: Approaching the near infrared. Appl. Phys. Lett., 85:3360–
+3362, 2004.
+33. E. W. Snedden, D. A. Walsh, and S. P. Jamison. Revealing carrier-envelope phase through frequency
+mixing and interference in frequency resolved optical gating. Optics Express, 23:8507–8518, 4 2015.
+34. Z. Zhang, Y. Chen, Z. Zhang, T. Xia, J. Zhang, Z. Sheng, and J. Zhang. Phase evolution of terahertz
+radiation from femtosecond laser-induced air plasma. Optics Letters, 45:1966–1969, 4 2020.
+35. N. Chopra, J. Deveikis, and J. Lloyd-Hughes. Active THz beam shaping using a one-dimensional array
+of photoconductive emitters. Appl. Phys. Lett., 122:061102, 2 2023.
+36. G. Gallot, J. Q. Zhang, R. W. McGowan, T.-I. Jeon, and D. Grischkowsky. Measurements of the THz
+absorption and dispersion of ZnTe and their relevance to the electro-optic detection of THz radiation.
+Appl. Phys. Lett., 74:3450–3452, 1999.
+37. S. Casalbuoni, H. Schlarb, B. Schmidt, P. Schmüser, B. Steffen, and A. Winter. Numerical studies on
+the electro-optic detection of femtosecond electron bunches. Phys. Rev. ST Accel. Beams, 11:072802,
+7 2008.
+38. A. Leitenstorfer, A. S. Moskalenko, T. Kampfrath, J. Kono, E. Castro-Camus, K. Peng, N. Qureshi,
+D. Turchinovich, K. Tanaka, A. G. Markelz, M. Havenith, C. Hough, H. J. Joyce, W. J. Padilla, B.
+Zhou, K. Y. Kim, X.-C. Zhang, P. Uhd Jepsen, S. Dhillon, M. Vitiello, E. Linfield, A. G. Davies, M.
+C. Hoffmann, R. Lewis, M. Tonouchi, P. Klarskov, T. S. Seifert, Y. A. Gerasimenko, D. Mihailovic,
+R. Huber, J. L. Boland, O. Mitrofanov, P. Dean, B. N. Ellison, P. G. Huggard, S. P. Rea, C. Walker,
+D. T. Leisawitz, J. R. Gao, C. Li, Q. Chen, G. Valušis, V. P. Wallace, E. Pickwell-MacPherson, X.
+Shang, J. Hesler, N. Ridler, C. C. Renaud, I. Kallfass, T. Nagatsuma, J. A. Zeitler, D. Arnone, M. B.
+Johnston, and J. Cunningham. The 2023 terahertz science and technology roadmap. Journal of Physics
+D: Applied Physics, 56:223001, 4 2023.
+39. P. M. Donaldson. Spectrophotometric concentration analysis without molar absorption coefficients
+by two-dimensional-infrared and fourier transform infrared spectroscopy. Analytical Chemistry,
+94(51):17988–17999, 2022.
+Publisher’s Note Springer Nature remains neutral with regard to jurisdictional claims in published maps
+and institutional affiliations.
+
+123
+
+

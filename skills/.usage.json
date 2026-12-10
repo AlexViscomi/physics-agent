@@ -1,0 +1,50 @@
+{
+  "arxiv": {
+    "archived_at": null,
+    "created_at": "2026-11-08T19:49:21.240142+00:00",
+    "created_by": null,
+    "first_seen_at": null,
+    "last_patched_at": null,
+    "last_reused_patch_generation": 0,
+    "last_used_at": "2026-11-08T19:58:24.660614+00:00",
+    "last_viewed_at": "2026-11-08T19:58:24.647194+00:00",
+    "patch_count": 0,
+    "patch_generation": 0,
+    "pinned": false,
+    "state": "active",
+    "use_count": 2,
+    "view_count": 2
+  },
+  "hermes-agent": {
+    "archived_at": null,
+    "created_at": "2026-11-08T01:20:49.676986+00:00",
+    "created_by": null,
+    "first_seen_at": null,
+    "last_patched_at": null,
+    "last_reused_patch_generation": 0,
+    "last_used_at": "2026-11-08T20:25:13.695581+00:00",
+    "last_viewed_at": "2026-11-08T20:25:13.694217+00:00",
+    "patch_count": 0,
+    "patch_generation": 0,
+    "pinned": false,
+    "state": "active",
+    "use_count": 2,
+    "view_count": 2
+  },
+  "pdf": {
+    "archived_at": null,
+    "created_at": "2026-11-08T01:09:31.794533+00:00",
+    "created_by": null,
+    "first_seen_at": null,
+    "last_patched_at": null,
+    "last_reused_patch_generation": 0,
+    "last_used_at": "2026-11-08T01:09:31.795365+00:00",
+    "last_viewed_at": "2026-11-08T01:09:31.794556+00:00",
+    "patch_count": 0,
+    "patch_generation": 0,
+    "pinned": false,
+    "state": "active",
+    "use_count": 1,
+    "view_count": 1
+  }
+}

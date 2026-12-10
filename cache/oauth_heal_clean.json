@@ -1,0 +1,54 @@
+{
+  "nous": [
+    "/Users/scomi/.hermes/profiles/physicist/auth.json",
+    null,
+    null,
+    "/Users/scomi/.hermes/auth.json",
+    [
+      1789627966488958424,
+      636,
+      45425835,
+      1789627966492942527
+    ],
+    null
+  ],
+  "xai-oauth": [
+    "/Users/scomi/.hermes/profiles/physicist/auth.json",
+    null,
+    null,
+    "/Users/scomi/.hermes/auth.json",
+    [
+      1789627966488958424,
+      636,
+      45425835,
+      1789627966492942527
+    ],
+    null
+  ],
+  "openai-codex": [
+    "/Users/scomi/.hermes/profiles/physicist/auth.json",
+    null,
+    null,
+    "/Users/scomi/.hermes/auth.json",
+    [
+      1789627966488958424,
+      636,
+      45425835,
+      1789627966492942527
+    ],
+    null
+  ],
+  "anthropic": [
+    "/Users/scomi/.hermes/profiles/physicist/auth.json",
+    null,
+    null,
+    "/Users/scomi/.hermes/auth.json",
+    [
+      1789627966488958424,
+      636,
+      45425835,
+      1789627966492942527
+    ],
+    null
+  ]
+}

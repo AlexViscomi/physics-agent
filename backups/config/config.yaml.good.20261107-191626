@@ -1,0 +1,23 @@
+model:
+  base_url: http://127.0.0.1:11434/v1
+  default: qwen3.5:9b
+  provider: ollama-launch
+  api_mode: chat_completions
+providers:
+  ollama-launch:
+    api: http://127.0.0.1:11434/v1
+    default_model: qwen3.5:9b
+    models:
+      - qwen3.5:9b
+    name: Ollama
+_config_version: 50
+terminal:
+  cwd: ~/Research/
+telemetry:
+  shared_metrics:
+    enabled: false
+    send: false
+    offer_version: 2
+onboarding:
+  seen:
+    busy_input_prompt: true
